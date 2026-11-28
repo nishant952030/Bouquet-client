@@ -154,7 +154,17 @@ export default function GiftBundle() {
             return (
               <article className="gb-card" key={`${item.type}-${item.storageId || index}`}>
                 <div className="gb-card-top">
-                  <div className="gb-icon"><Gift size={21} /></div>
+                  <div className="gb-icon" style={{ fontSize: "1.35rem" }}>
+                    {item.type === "christmas_tree"
+                      ? "🎄"
+                      : item.type === "bouquet"
+                        ? "💐"
+                        : item.type === "greeting_card"
+                          ? "💌"
+                          : item.type === "hug_card"
+                            ? "🤗"
+                            : <Gift size={21} />}
+                  </div>
                   <div>
                     <h2>Gift {index + 1}: {item.title || "Digital gift"}</h2>
                     <p>{item.subtitle || "Open this gift to see the surprise."}</p>

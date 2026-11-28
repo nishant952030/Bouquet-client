@@ -1,6 +1,6 @@
 /* eslint-disable react-hooks/set-state-in-effect */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { ShoppingCart } from "lucide-react";
 import LanguageSwitcher from "../components/LanguageSwitcher";
@@ -395,6 +395,8 @@ function countWords(t) { const n = t.trim(); return n ? n.split(/\s+/).length : 
 
 export default function Create() {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const isPairingTree = searchParams.get("pair") === "tree";
   const { t } = useTranslation();
   const wdActive = false;
 
@@ -647,6 +649,13 @@ export default function Create() {
   const goToShare = () => {
     if (!hasBouquetContent) return;
     saveCheckoutDraft({ stems, note, senderName, musicTrack, voiceNote });
+    if (isPairingTree) {
+      addGiftCartItem("bouquet", { stems, note, senderName, musicTrack, voiceNote });
+      track("gift_cart_add", { type: "bouquet", flowerCount, wordCount, pairedWith: "christmas_tree" });
+      trackEvent("gift_cart_add", { type: "bouquet", flowerCount, wordCount, pairedWith: "christmas_tree" });
+      navigate("/cart");
+      return;
+    }
     track("share_page_open", { flowerCount, wordCount });
     trackEvent("share_page_open", { flowerCount, wordCount });
     navigate("/payment", { state: { flowerCount, stems, note, senderName, musicTrack, voiceNote } });
@@ -667,6 +676,25 @@ export default function Create() {
       <style>{CSS}</style>
 
       {/* WD floating bg doodles */}
+      {isPairingTree && (
+        <div
+          style={{
+            maxWidth: 860,
+            margin: "0.5rem auto 0.75rem",
+            padding: "0.75rem 1.1rem",
+            borderRadius: "1rem",
+            background: "linear-gradient(135deg, #fff5f4 0%, #eef7f0 100%)",
+            border: "1.5px solid rgba(166, 93, 93, 0.25)",
+            textAlign: "center",
+            fontSize: "0.85rem",
+            fontWeight: 700,
+            color: "#3E2723",
+          }}
+        >
+          🎄 Your Christmas Tree is in the Gift Cart! Customize your bouquet below and click{" "}
+          <span style={{ color: "#7c3f4f" }}>Share / Continue</span> to bundle both gifts into one link.
+        </div>
+      )}
       {wdActive && (
         <div className="pointer-events-none fixed inset-0 overflow-hidden" aria-hidden="true">
           <DoodleFlower className="absolute -top-2 left-1 h-14 w-14 fp2 opacity-[.12]" />

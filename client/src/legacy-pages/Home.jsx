@@ -15,6 +15,7 @@ const TESTIMONIALS = [
 
 const TOOLS = [
   { icon: "\ud83d\udc90", title: "Digital Floral Bouquet", desc: "Curate beautiful stems with a heartfelt note. Free, instant, no signup.", tags: ["Stem Builder", "Color Harmony", "Shareable Link"], path: "/create" },
+  { icon: "\ud83c\udf84", title: "Cute Christmas Tree", desc: "Decorate a cozy Christmas tree with snow, fairy lights, and custom ornaments.", tags: ["Snow & Lights", "Drag Ornaments", "Holiday Note"], path: "/create-tree" },
   { icon: "\ud83d\udc8c", title: "Artisanal Greeting Card", desc: "Write a letter in a beautiful envelope with custom calligraphy and wax seal.", tags: ["Linen Paper", "Wax Stamp", "Audio Note"], path: "/create-greeting-card" },
   { icon: "\ud83e\udd17", title: "Virtual Hug Card", desc: "Send an interactive pull-to-open warm hug card with ambient sound.", tags: ["Breathing Glow", "Soundscapes", "Warmth Tokens"], path: "/create-hug-card" },
 ];
@@ -365,7 +366,7 @@ export default function Home() {
             <p style={{ fontFamily:"Montserrat,sans-serif",fontSize:12,color:"#857372",margin:0 }}>© 2024 Petals &amp; Words. Handcrafted digital floral poetry.</p>
           </div>
           <nav style={{ display:"flex",flexWrap:"wrap",gap:18 }}>
-            {[["Blog","/blog"],["Bouquet Maker","/create"],["Greeting Card","/create-greeting-card"],["Virtual Hug","/create-hug-card"]].map(([label,to]) => (
+            {[["Blog","/blog"],["Bouquet Maker","/create"],["Christmas Tree","/create-tree"],["Greeting Card","/create-greeting-card"],["Virtual Hug","/create-hug-card"]].map(([label,to]) => (
               <Link key={to} to={to} style={{ fontFamily:"Montserrat,sans-serif",fontSize:13,color:"#524343",textDecoration:"none" }}>{label}</Link>
             ))}
           </nav>

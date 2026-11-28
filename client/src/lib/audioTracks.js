@@ -1,6 +1,36 @@
 export const MUSIC_TRACKS = [
   { id: "none", name: "No music", url: "", desc: "Silence" },
   {
+    id: "feliz-navidad-piano",
+    name: "Feliz Navidad Piano",
+    url: "/music/feliz-navidad-piano.mp3",
+    desc: "Ambient Christmas piano",
+  },
+  {
+    id: "o-holy-night-piano",
+    name: "O Holy Night",
+    url: "/music/o-holy-night-piano.mp3",
+    desc: "Peaceful Christmas piano",
+  },
+  {
+    id: "blue-christmas-piano",
+    name: "Blue Christmas",
+    url: "/music/blue-christmas-piano.mp3",
+    desc: "Cozy jazz Christmas piano",
+  },
+  {
+    id: "christmas-jazz",
+    name: "Christmas Jazz",
+    url: "/music/christmas-jazz.mp3",
+    desc: "Warm holiday jazz",
+  },
+  {
+    id: "christmas-carol",
+    name: "Christmas Carol",
+    url: "/music/christmas-carol.mp3",
+    desc: "Festive holiday melody",
+  },
+  {
     id: "with-a-smile",
     name: "With a Smile",
     url: "/music/with-a-smile.mp3",
@@ -41,9 +71,17 @@ export function playTrack(trackId) {
   const audio = getAudioInstance();
   if (!audio) return;
 
-  if (currentTrackId !== trackId || audio.src !== track.url) {
+  if (currentTrackId !== trackId || !audio.src) {
     audio.src = track.url;
     currentTrackId = trackId;
+    audio.onerror = () => {
+      // Fallback to guaranteed local piano MP3 if remote CDN fails or format is unsupported
+      if (track.url.startsWith("http")) {
+        audio.onerror = null;
+        audio.src = "/music/piano.mp3";
+        audio.play().catch(() => {});
+      }
+    };
   }
 
   audio.muted = isMutedState;

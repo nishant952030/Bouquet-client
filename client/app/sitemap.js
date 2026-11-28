@@ -48,6 +48,12 @@ export default function sitemap() {
       priority: 0.85,
     },
     {
+      url: `${baseUrl}/create-tree`,
+      lastModified: new Date(),
+      changeFrequency: "daily",
+      priority: 0.9,
+    },
+    {
       url: `${baseUrl}/shagun`,
       lastModified: new Date(),
       changeFrequency: "monthly",

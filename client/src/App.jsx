@@ -20,6 +20,8 @@ import MothersDayKeywordLanding from "./legacy-pages/MothersDayKeywordLanding.js
 import AdminDashboard from "./legacy-pages/AdminDashboard.jsx";
 import Cart from "./legacy-pages/Cart.jsx";
 import GiftBundle from "./legacy-pages/GiftBundle.jsx";
+import CreateChristmasTree from "./legacy-pages/CreateChristmasTree.jsx";
+import ViewChristmasTree from "./legacy-pages/ViewChristmasTree.jsx";
 
 import useDirection from "./hooks/useDirection.js";
 
@@ -100,6 +102,10 @@ export default function App() {
 
         <Route path="/create" element={<Create />} />
         <Route path="/creaete" element={<Navigate to="/create" replace />} />
+        <Route path="/create-tree" element={<CreateChristmasTree />} />
+        <Route path="/christmas-tree" element={<CreateChristmasTree />} />
+        <Route path="/tree" element={<ViewChristmasTree />} />
+        <Route path="/tree/:id" element={<ViewChristmasTree />} />
 
         <Route path="/payment" element={<Payment />} />
         <Route path="/cart" element={<Cart />} />

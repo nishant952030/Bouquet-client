@@ -9,6 +9,11 @@ export default function MusicSelector({ selectedTrackId, onChange }) {
 
   const TRACK_I18N = {
     none: { name: t("music.noneName", "No music"), desc: t("music.noneDesc", "Silence") },
+    "feliz-navidad-piano": { name: "Feliz Navidad Piano", desc: "Ambient Christmas piano" },
+    "o-holy-night-piano": { name: "O Holy Night", desc: "Peaceful Christmas piano" },
+    "blue-christmas-piano": { name: "Blue Christmas", desc: "Cozy jazz Christmas piano" },
+    "christmas-jazz": { name: "Christmas Jazz", desc: "Warm holiday jazz" },
+    "christmas-carol": { name: "Christmas Carol", desc: "Festive holiday melody" },
     "with-a-smile": { name: t("music.withASmileName", "With a Smile"), desc: t("music.withASmileDesc", "Acoustic & comforting") },
     "happy-birthday": { name: t("music.happyBirthdayName", "Happy Birthday"), desc: t("music.happyBirthdayDesc", "Acoustic guitar version") },
   };

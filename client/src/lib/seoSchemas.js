@@ -72,8 +72,8 @@ export function getHomepageSchema() {
         "@type": "WebPage",
         "@id": `${BASE_URL}/#webpage`,
         "url": BASE_URL,
-        "name": "Free Online Bouquet Maker | Create & Send Digital Flowers with a Note",
-        "description": "Send a digital bouquet for birthdays, anniversaries, apologies, or just because. Free, instant, no signup required.",
+        "name": "Decorate a Cute Christmas Tree & Send Digital Bouquets | Petals & Words",
+        "description": "Create and share a cute customizable Christmas tree with falling snow, twinkling fairy lights, and ornaments—or send a digital flower bouquet and holiday card. Free, instant, no signup.",
         "inLanguage": "en-US",
         "isPartOf": { "@id": `${BASE_URL}/#website` }
       },
@@ -106,6 +106,14 @@ export function getHomepageSchema() {
         "mainEntity": [
           {
             "@type": "Question",
+            "name": "How do I decorate and send a cute Christmas tree online?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Open the Christmas Tree studio (/create-tree), pick from four cute illustrated trees, customize falling snow, twinkling fairy lights, and drag-and-drop ornaments, add a holiday note with music, and share your link instantly."
+            }
+          },
+          {
+            "@type": "Question",
             "name": "How do I create and send a digital bouquet?",
             "acceptedAnswer": {
               "@type": "Answer",
@@ -117,7 +125,7 @@ export function getHomepageSchema() {
             "name": "Is Petals & Words free to use?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes! You can design, customize, and preview your digital flower bouquets, 3D cakes, hug cards, and greeting cards completely free without signing up."
+              "text": "Yes! You can design, customize, and preview your cute Christmas trees, digital flower bouquets, 3D cakes, hug cards, and greeting cards completely free without signing up."
             }
           },
           {
@@ -153,32 +161,32 @@ export function getHomepageSchema() {
           {
             "@type": "ListItem",
             "position": 1,
+            "name": "Cute Christmas Tree Maker",
+            "url": `${BASE_URL}/create-tree`
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
             "name": "Digital Flower Bouquet Maker",
             "url": `${BASE_URL}/create`
           },
           {
             "@type": "ListItem",
-            "position": 2,
+            "position": 3,
             "name": "3D Interactive Birthday Cake",
             "url": `${BASE_URL}/create-cake`
           },
           {
             "@type": "ListItem",
-            "position": 3,
+            "position": 4,
             "name": "Virtual Greeting Card Maker",
             "url": `${BASE_URL}/create-greeting-card`
           },
           {
             "@type": "ListItem",
-            "position": 4,
+            "position": 5,
             "name": "Send a Virtual Hug Card",
             "url": `${BASE_URL}/create-hug-card`
-          },
-          {
-            "@type": "ListItem",
-            "position": 5,
-            "name": "Adopt a Virtual Pet Gift",
-            "url": `${BASE_URL}/create-pet`
           }
         ]
       },

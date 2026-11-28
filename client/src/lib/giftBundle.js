@@ -3,6 +3,39 @@ import { db, isFirebaseConfigured } from "./firebase";
 import { getGiftItemSubtitle, getGiftItemTitle } from "./giftCart";
 
 const BUNDLE_STORAGE_PREFIX = "gift_bundle_";
+const SAVED_LINKS_KEY = "pw_saved_gift_links";
+
+export function loadSavedGiftLinks() {
+  if (typeof window === "undefined") return [];
+  try {
+    const raw = localStorage.getItem(SAVED_LINKS_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+export function saveGeneratedGiftLink(entry) {
+  if (typeof window === "undefined" || !entry?.url) return [];
+  try {
+    const existing = loadSavedGiftLinks().filter((item) => item?.url !== entry.url);
+    const next = [
+      {
+        id: entry.id || createShareId("lk"),
+        url: entry.url,
+        title: entry.title || "Gift Share Link",
+        items: Array.isArray(entry.items) ? entry.items : [],
+        createdAt: entry.createdAt || new Date().toISOString(),
+      },
+      ...existing,
+    ].slice(0, 10);
+    localStorage.setItem(SAVED_LINKS_KEY, JSON.stringify(next));
+    return next;
+  } catch {
+    return [];
+  }
+}
 
 function createShareId(prefix = "") {
   return `${prefix}${Date.now()}${Math.random().toString(36).slice(2, 8)}`;
@@ -19,9 +52,11 @@ function saveLocal(key, payload) {
 
 async function saveFirestore(collection, id, payload) {
   if (isFirebaseConfigured && db) {
-    setDoc(doc(db, collection, id), payload).catch((err) => {
+    try {
+      await setDoc(doc(db, collection, id), payload);
+    } catch (err) {
       console.warn(`Firestore ${collection} save failed:`, err.message);
-    });
+    }
   }
 }
 
@@ -195,6 +230,52 @@ async function persistPlushie(item, createdAt) {
   };
 }
 
+async function persistChristmasTree(item, createdAt) {
+  const payload = item.payload || {};
+  const id = createShareId("tr");
+  const treeData = {
+    v: 1,
+    treeId: typeof payload.treeId === "string" ? payload.treeId : "cozy",
+    themeId: typeof payload.themeId === "string" ? payload.themeId : "cozy-cream",
+    snowMode: typeof payload.snowMode === "string" ? payload.snowMode : "gentle",
+    lightMode: typeof payload.lightMode === "string" ? payload.lightMode : "warm-gold",
+    topperId: typeof payload.topperId === "string" ? payload.topperId : "none",
+    decorations: Array.isArray(payload.decorations) ? payload.decorations : [],
+    extras: Array.isArray(payload.extras) ? payload.extras : [],
+    snowmanId: typeof payload.snowmanId === "string" ? payload.snowmanId : "cozy",
+    snowmanScale: typeof payload.snowmanScale === "number" ? payload.snowmanScale : 1,
+    snowmanPos: payload.snowmanPos && typeof payload.snowmanPos.x === "number" ? payload.snowmanPos : { x: 82, y: 80 },
+    toName: typeof payload.toName === "string" ? payload.toName.trim() : "",
+    fromName: typeof payload.fromName === "string" ? payload.fromName.trim() : "",
+    note: typeof payload.note === "string" ? payload.note : "",
+    musicTrack: typeof payload.musicTrack === "string" ? payload.musicTrack : "none",
+  };
+  const sharePayload = {
+    ...treeData,
+    type: "christmas_tree",
+    plan: "bundle_paid",
+    createdAt,
+  };
+
+  await saveFirestore("christmasTrees", id, sharePayload);
+  saveLocal(`tree_share_${id}`, sharePayload);
+  if (typeof window !== "undefined") {
+    try {
+      localStorage.removeItem("pw_christmas_tree_draft");
+    } catch {}
+  }
+
+  const encoded = encodeCardData(treeData);
+  return {
+    storageId: id,
+    type: item.type,
+    title: getGiftItemTitle(item),
+    subtitle: getGiftItemSubtitle(item),
+    url: `${origin()}/tree/${id}?data=${encodeURIComponent(encoded)}`,
+    musicTrack: treeData.musicTrack,
+  };
+}
+
 async function persistGiftItem(item, createdAt) {
   switch (item.type) {
     case "bouquet":
@@ -208,6 +289,8 @@ async function persistGiftItem(item, createdAt) {
       return persistHugCard(item, createdAt);
     case "plushie":
       return persistPlushie(item, createdAt);
+    case "christmas_tree":
+      return persistChristmasTree(item, createdAt);
     default:
       return null;
   }
@@ -241,10 +324,19 @@ export async function createGiftBundle(items, payment = {}) {
   saveFirestore("giftBundles", id, payload);
   saveLocal(`${BUNDLE_STORAGE_PREFIX}${id}`, payload);
 
+  const bundleUrl = `${origin()}/gift/${id}`;
+  saveGeneratedGiftLink({
+    id,
+    url: bundleUrl,
+    title: shareItems.length === 1 ? shareItems[0].title : `${shareItems.length} Gifts Bundle`,
+    items: shareItems.map((s) => ({ type: s.type, title: s.title, url: s.url })),
+    createdAt,
+  });
+
   return {
     id,
     payload,
-    url: `${origin()}/gift/${id}`,
+    url: bundleUrl,
   };
 }
 

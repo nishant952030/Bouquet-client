@@ -51,6 +51,16 @@ export const GIFT_PRODUCT_META = {
       { id: "tier3", label: "Premium", priceMinor: { INR: 6900, USD: 399 } }
     ]
   },
+  christmas_tree: {
+    label: "Cute Christmas Tree",
+    shortLabel: "Tree",
+    createPath: "/create-tree",
+    priceTiers: [
+      { id: "tier1", label: "Basic", priceMinor: { INR: 4900, USD: 299 } },
+      { id: "tier2", label: "Standard", priceMinor: { INR: 6900, USD: 399 } },
+      { id: "tier3", label: "Premium", priceMinor: { INR: 8900, USD: 499 } }
+    ]
+  },
 };
 
 const OCCASION_LABELS = {
@@ -198,6 +208,10 @@ export function getGiftItemTitle(item) {
       return (payload.to || payload.toName || payload.name)?.trim()
         ? `Plushie for ${(payload.to || payload.toName || payload.name).trim()}`
         : "Interactive Plushie";
+    case "christmas_tree":
+      return payload.toName?.trim()
+        ? `Christmas Tree for ${payload.toName.trim()}`
+        : "Cute Christmas Tree";
     default:
       return getGiftProductMeta(item?.type)?.label || "Gift";
   }
@@ -229,6 +243,10 @@ export function getGiftItemSubtitle(item) {
       const capitalized = type.charAt(0).toUpperCase() + type.slice(1);
       const acc = payload.accessory && payload.accessory !== "none" ? ` with ${payload.accessory}` : "";
       return `${capitalized} plushie${acc}`;
+    }
+    case "christmas_tree": {
+      const decoCount = Array.isArray(payload.decorations) ? payload.decorations.length : 0;
+      return `Custom ${payload.treeId || "cozy"} tree${decoCount ? ` · ${decoCount} ornaments` : ""}`;
     }
     default:
       return "Digital gift";

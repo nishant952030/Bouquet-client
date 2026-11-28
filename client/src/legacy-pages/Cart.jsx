@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { track } from "@vercel/analytics";
 import {
   ArrowRight,
@@ -7,6 +7,7 @@ import {
   Gift,
   Home,
   Link2,
+  Pencil,
   Plus,
   Send,
   ShoppingCart,
@@ -14,7 +15,8 @@ import {
 } from "lucide-react";
 import LanguageSwitcher from "../components/LanguageSwitcher";
 import { trackEvent } from "../lib/analytics";
-import { createGiftBundle } from "../lib/giftBundle";
+import { createGiftBundle, loadSavedGiftLinks } from "../lib/giftBundle";
+import { saveCheckoutDraft } from "../lib/checkoutStorage";
 import {
   clearGiftCart,
   formatCartMoney,
@@ -404,8 +406,24 @@ export default function Cart() {
     }
   };
 
+  const navigate = useNavigate();
+
   const removeItem = (cartItemId) => {
     setItems(removeGiftCartItem(cartItemId));
+  };
+
+  const editItem = (item) => {
+    const meta = getGiftProductMeta(item.type);
+    const payload = item?.payload || {};
+    try {
+      if (item.type === "christmas_tree") {
+        localStorage.setItem("pw_christmas_tree_draft", JSON.stringify(payload));
+      } else if (item.type === "bouquet") {
+        saveCheckoutDraft(payload);
+      }
+    } catch {}
+    setItems(removeGiftCartItem(item.cartItemId));
+    navigate(meta?.createPath || "/");
   };
 
   if (paid && shareUrl) {
@@ -494,6 +512,7 @@ export default function Cart() {
             <p>{countryCode === "PH" ? "Gumawa muna ng bouquet, greeting card, o virtual hug bago mag-checkout." : "Create a bouquet, card, or hug first. Each one can be added here as an individual product."}</p>
             <div className="cart-add-grid" style={{ maxWidth: 520, margin: "0 auto" }}>
               {Object.entries({
+                christmas_tree: "/create-tree",
                 bouquet: "/create",
                 greeting_card: "/create-greeting-card",
                 hug_card: "/create-hug-card",
@@ -503,6 +522,58 @@ export default function Cart() {
                 </Link>
               ))}
             </div>
+
+            {loadSavedGiftLinks().length > 0 && (
+              <div className="cart-share-box" style={{ maxWidth: 560, margin: "1.5rem auto 0" }}>
+                <strong>Your saved gift links (never lost)</strong>
+                <div style={{ display: "flex", flexDirection: "column", gap: "0.65rem", marginTop: "0.75rem" }}>
+                  {loadSavedGiftLinks().slice(0, 5).map((saved) => (
+                    <div
+                      key={saved.id || saved.url}
+                      style={{
+                        background: "rgba(255,243,240,0.7)",
+                        borderRadius: "0.875rem",
+                        padding: "0.75rem 0.9rem",
+                        display: "flex",
+                        flexDirection: "column",
+                        gap: "0.45rem",
+                      }}
+                    >
+                      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "0.5rem" }}>
+                        <span style={{ fontSize: "0.82rem", fontWeight: 700, color: "#3d3028" }}>
+                          {saved.title}
+                        </span>
+                        <div style={{ display: "flex", gap: "0.4rem" }}>
+                          <button
+                            type="button"
+                            className="cart-btn-ghost"
+                            onClick={async () => {
+                              try {
+                                await navigator.clipboard.writeText(saved.url);
+                                setCopied(true);
+                                setTimeout(() => setCopied(false), 1800);
+                              } catch {}
+                            }}
+                          >
+                            <Copy size={13} /> {copied ? "Copied" : "Copy"}
+                          </button>
+                          <a
+                            href={saved.url}
+                            className="cart-btn-ghost"
+                            style={{ textDecoration: "none", display: "inline-flex", alignItems: "center" }}
+                          >
+                            Open
+                          </a>
+                        </div>
+                      </div>
+                      <div style={{ fontSize: "0.75rem", color: "#7b5455", wordBreak: "break-all" }}>
+                        {saved.url}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
           </section>
         ) : (
           <div className="cart-grid">
@@ -542,9 +613,19 @@ export default function Cart() {
                     <div style={{ display: "flex", alignItems: "center", gap: ".55rem", alignSelf: "flex-start" }}>
                       <span className="cart-price">{formatCartMoney(price, currency)}</span>
                       <button
+                        aria-label={`Edit ${getGiftItemTitle(item)}`}
+                        className="cart-remove"
+                        onClick={() => editItem(item)}
+                        title="Edit gift"
+                        type="button"
+                      >
+                        <Pencil size={15} />
+                      </button>
+                      <button
                         aria-label={`Remove ${getGiftItemTitle(item)}`}
                         className="cart-remove"
                         onClick={() => removeItem(item.cartItemId)}
+                        title="Remove gift"
                         type="button"
                       >
                         <Trash2 size={16} />

@@ -31,6 +31,20 @@ service cloud.firestore {
       allow read, write: if true;
     }
 
+    match /cards/{id} {
+      allow read: if true;
+      allow create, update: if true;
+    }
+
+    match /page_views/{id} {
+      allow read, create: if true;
+    }
+
+    match /feedbacks/{id} {
+      allow create: if true;
+      allow read: if true;
+    }
+
     // Default deny for everything else
     match /{document=**} {
       allow read, write: if false;
