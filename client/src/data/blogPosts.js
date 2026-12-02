@@ -1,5 +1,131 @@
 export const blogPosts = [
   {
+    slug: "last-minute-digital-christmas-gifts-online",
+    title: "Last-Minute Digital Christmas Gifts You Can Send Online in 60 Seconds",
+    description: "Shipping deadlines passed? Here are the most thoughtful last-minute digital Christmas gifts—from customizable snowy Christmas trees to virtual flower bouquets with music.",
+    publishedAt: "2026-12-02",
+    updatedAt: "2026-12-02",
+    readingMinutes: 4,
+    keywords: [
+      "last minute christmas gifts",
+      "instant digital christmas gift",
+      "christmas gift you can send online",
+      "virtual christmas gift",
+      "christmas gifts for long distance",
+      "send christmas flowers online",
+      "virtual secret santa gift",
+      "online christmas surprise",
+    ],
+    sections: [
+      {
+        heading: "Why instant digital Christmas gifts beat panicked last-minute shipping",
+        paragraphs: [
+          "Every December 23rd, millions of people realize a physical package won't arrive on time. Instead of sending an impersonal gift card or a plain 'Merry Christmas!' text, an interactive digital gift feels personal, warm, and genuinely handmade.",
+          "With Petals & Words, you can decorate a cute animated Christmas tree with falling snow, twinkling fairy lights, and a waving 3D snowman—or pair it with a custom digital flower bouquet—and send a single shareable link in under a minute.",
+        ],
+      },
+      {
+        heading: "1. Send a Customizable Virtual Christmas Tree",
+        paragraphs: [
+          "Pick from four cozy illustrated trees (including Snowy Pastel, Gingerbread, Cozy Smiling, and Starry Woodland), choose your snowfall and fairy-light colors, drag ornaments onto the branches, and add a waving 3D snowman beside the trunk.",
+          "Pair it with soft Christmas piano music and a personal holiday note that unfolds like a real letter when your recipient opens the link.",
+        ],
+      },
+      {
+        heading: "2. Pair Your Tree With a Digital Flower Bouquet",
+        paragraphs: [
+          "Want to make a long-distance partner, mom, or best friend smile twice? Pair your decorated Christmas tree with a bespoke floral bouquet in one gift bundle link.",
+          "At the receiver's end, they see both gifts waiting for them and can unwrap each one at their own pace on any phone or laptop.",
+        ],
+      },
+      {
+        heading: "Perfect for Secret Santa, Long-Distance Love & Family Abroad",
+        paragraphs: [
+          "No app download or account registration is needed—your gift link opens instantly on WhatsApp, Messenger, Viber, iMessage, or email, anywhere in the world.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "decorate-virtual-christmas-tree-online-with-music",
+    title: "How to Decorate & Send a Cute Virtual Christmas Tree Online (With Snow & Music)",
+    description: "Design an aesthetic, interactive Christmas tree online with falling snow, twinkling fairy lights, a 3D animated snowman, and holiday piano music.",
+    publishedAt: "2026-12-02",
+    updatedAt: "2026-12-02",
+    readingMinutes: 4,
+    keywords: [
+      "decorate a christmas tree online",
+      "virtual christmas tree maker",
+      "send a virtual christmas tree",
+      "cute kawaii christmas tree maker",
+      "animated christmas tree with snow and fairy lights",
+      "digital christmas tree gift",
+      "virtual snow globe christmas gift",
+    ],
+    sections: [
+      {
+        heading: "Turn someone's phone screen into a cozy snow globe",
+        paragraphs: [
+          "If someone you love lives far away—or can't put up a tree this year—decorating a virtual Christmas tree for them is a sweet, memorable gesture they can open anytime.",
+          "Our Christmas Tree Studio lets you customize every detail so it feels like a tiny animated holiday world built just for them.",
+        ],
+      },
+      {
+        heading: "Step-by-step: Building your custom Christmas tree",
+        paragraphs: [
+          "1. Choose your tree style: Cozy Smiling, Snowy Pastel, Gingerbread Cookie, or Starry Woodland.",
+          "2. Pick a scene & snowfall: Switch between Cozy Cream, Starry Night, Pastel Frost, or Pine Cabin with gentle snow, fluffy blizzards, or magic sparkles.",
+          "3. Add twinkling fairy lights & drag-and-drop ornaments: Place ruby baubles, candy canes, bows, bells, and gingerbread cookies anywhere on the tree.",
+          "4. Add a 3D animated snowman: Choose your favorite snowman, resize it with your fingers, and watch it wave, blink, and glance around.",
+          "5. Write your holiday note & pick Christmas music: Choose from ambient Feliz Navidad piano, O Holy Night, Blue Christmas jazz, or festive carols.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "merry-christmas-wishes-messages-and-virtual-cards",
+    title: "Heartfelt Merry Christmas Wishes & Messages to Pair With a Virtual Gift",
+    description: "Looking for the right words for your Christmas card or digital tree? Copy these warm, romantic, funny, and Maligayang Pasko holiday wishes.",
+    publishedAt: "2026-12-02",
+    updatedAt: "2026-12-02",
+    readingMinutes: 5,
+    keywords: [
+      "merry christmas wishes",
+      "merry christmas messages",
+      "christmas wishes for friends",
+      "romantic christmas message",
+      "maligayang pasko message",
+      "pasko wishes",
+      "interactive christmas card online",
+      "personalized christmas card",
+    ],
+    sections: [
+      {
+        heading: "Sweet Christmas wishes for your partner or crush",
+        paragraphs: [
+          "'You're my favorite part of every season. Merry Christmas, my love!'",
+          "'No matter the distance between us, you're right here in my heart this Christmas.'",
+          "'Hot cocoa, fairy lights, and thinking of you—wishing you the coziest Christmas ever.'",
+        ],
+      },
+      {
+        heading: "Warm Christmas messages for family & friends",
+        paragraphs: [
+          "'Wishing you a holiday filled with soft snow, warm laughter, and moments you'll treasure all year.'",
+          "'Thank you for making this year brighter just by being in it. Merry Christmas!'",
+          "'Sending you a virtual Christmas tree and a big holiday hug from afar!'",
+        ],
+      },
+      {
+        heading: "Maligayang Pasko messages for loved ones in the Philippines & abroad",
+        paragraphs: [
+          "'Maligayang Pasko! Kahit malayo tayo, sana maramdaman mo ang init ng pagmamahal ko ngayong Pasko.'",
+          "'Isang mahigpit na yakap at munting Christmas tree para sa'yo ngayong Kapaskuhan. Mahal kita!'",
+        ],
+      },
+    ],
+  },
+  {
     slug: "send-flowers-to-crush-anonymously",
     title: "How to Send Flowers to Your Crush Anonymously (And Make Them Wonder)",
     description: "Nervous about making the first move? A digital bouquet is the most romantic and low-risk way to let someone know you're thinking of them. Here's exactly how to do it.",
