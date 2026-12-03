@@ -1,11 +1,99 @@
 export const blogPosts = [
   {
+    slug: "secret-santa-digital-gift-ideas-online",
+    title: "Cute Virtual Secret Santa Gift Ideas (When You're Far Apart)",
+    description: "Doing a remote Secret Santa for work, school, or long-distance friends? Send a decorated virtual Christmas tree, custom flower bouquet, or holiday card in 60 seconds.",
+    publishedAt: "2026-12-03",
+    updatedAt: "2026-12-03",
+    readingMinutes: 4,
+    cta: {
+      title: "Ready to surprise your Secret Santa match?",
+      subtitle: "Decorate a cute Christmas tree with snow, lights, and an animated snowman—or pair it with flowers.",
+      label: "🎄 Decorate a Christmas Tree →",
+      to: "/create-tree",
+      secondaryLabel: "💐 Make a Bouquet",
+      secondaryTo: "/create",
+    },
+    keywords: [
+      "virtual secret santa gift",
+      "remote secret santa gift ideas",
+      "online christmas gift for coworkers",
+      "cute christmas tree online",
+      "last minute christmas gifts",
+      "digital christmas gift",
+    ],
+    sections: [
+      {
+        heading: "Why remote Secret Santa gifts often feel impersonal",
+        paragraphs: [
+          "When your team or friend group is spread across cities, Secret Santa usually turns into emailing a generic voucher. It works, but it rarely feels festive.",
+          "Instead, you can [decorate a cute virtual Christmas tree](/create-tree) with falling snow, twinkling fairy lights, and a waving 3D snowman—and pair it with a heartfelt note that opens like a real holiday card.",
+        ],
+      },
+      {
+        heading: "3 easy virtual Secret Santa combos anyone will love",
+        paragraphs: [
+          "1. The Cozy Snow Globe: Pick the Snowy Pastel or Gingerbread tree in the [Christmas Tree Studio](/create-tree), add candy canes and a Hot Cocoa snowman, and select Feliz Navidad piano music.",
+          "2. The Holiday Duo: Pair your decorated Christmas tree with a [custom digital flower bouquet](/create) so your recipient gets two gifts in one shareable link.",
+          "3. Warm Words + Hug: Add a [personalized greeting card](/create-greeting-card) or a [virtual hug card](/create-hug-card) for a close friend who misses home.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "christmas-piano-music-and-holiday-gift-guide",
+    title: "The Coziest Christmas Gift: Pairing Holiday Piano Music With a Tree & Flowers",
+    description: "Why sound transforms a digital Christmas gift from a static card into an emotional moment—plus how to pair Christmas piano music with a custom tree and bouquet.",
+    publishedAt: "2026-12-03",
+    updatedAt: "2026-12-03",
+    readingMinutes: 4,
+    cta: {
+      title: "Create a musical Christmas surprise",
+      subtitle: "Choose from Feliz Navidad piano, O Holy Night, Blue Christmas jazz, and more.",
+      label: "🎵 Build Your Musical Tree →",
+      to: "/create-tree",
+      secondaryLabel: "💐 Add a Bouquet",
+      secondaryTo: "/create",
+    },
+    keywords: [
+      "christmas piano music gift",
+      "musical christmas card online",
+      "virtual christmas tree with music",
+      "send christmas flowers online",
+      "cozy christmas aesthetic",
+    ],
+    sections: [
+      {
+        heading: "Why music makes digital gifts unforgettable",
+        paragraphs: [
+          "Visuals catch the eye, but music sets the mood immediately. Hearing soft Christmas piano notes while snow falls across a decorated tree turns a phone screen into a warm holiday memory.",
+          "Inside our [Christmas Tree Studio](/create-tree), you can preview tracks like Feliz Navidad Piano, O Holy Night, Blue Christmas Jazz, and Christmas Carol before sending.",
+        ],
+      },
+      {
+        heading: "How to bundle music, a tree, and flowers in one link",
+        paragraphs: [
+          "Start by customizing your tree in the [Christmas Tree Studio](/create-tree), click Generate Share Link, and choose 'Pair with a Bouquet' to jump straight into the [Bouquet Maker](/create).",
+          "At checkout in your [Gift Cart](/cart), both gifts are combined into one link so your recipient can open their Christmas tree and bouquet one by one.",
+        ],
+      },
+    ],
+  },
+  {
     slug: "last-minute-digital-christmas-gifts-online",
     title: "Last-Minute Digital Christmas Gifts You Can Send Online in 60 Seconds",
     description: "Shipping deadlines passed? Here are the most thoughtful last-minute digital Christmas gifts—from customizable snowy Christmas trees to virtual flower bouquets with music.",
     publishedAt: "2026-12-02",
     updatedAt: "2026-12-02",
     readingMinutes: 4,
+    cta: {
+      title: "Send a last-minute Christmas gift in 60 seconds",
+      subtitle: "Customize a snowy Christmas tree, add a heartfelt note, and share instantly.",
+      label: "🎄 Decorate a Christmas Tree →",
+      to: "/create-tree",
+      secondaryLabel: "💐 Make a Bouquet",
+      secondaryTo: "/create",
+    },
     keywords: [
       "last minute christmas gifts",
       "instant digital christmas gift",
@@ -21,27 +109,27 @@ export const blogPosts = [
         heading: "Why instant digital Christmas gifts beat panicked last-minute shipping",
         paragraphs: [
           "Every December 23rd, millions of people realize a physical package won't arrive on time. Instead of sending an impersonal gift card or a plain 'Merry Christmas!' text, an interactive digital gift feels personal, warm, and genuinely handmade.",
-          "With Petals & Words, you can decorate a cute animated Christmas tree with falling snow, twinkling fairy lights, and a waving 3D snowman—or pair it with a custom digital flower bouquet—and send a single shareable link in under a minute.",
+          "With [Petals & Words](/), you can [decorate a cute animated Christmas tree](/create-tree) with falling snow, twinkling fairy lights, and a waving 3D snowman—or pair it with a [custom digital flower bouquet](/create)—and send a single shareable link in under a minute.",
         ],
       },
       {
         heading: "1. Send a Customizable Virtual Christmas Tree",
         paragraphs: [
-          "Pick from four cozy illustrated trees (including Snowy Pastel, Gingerbread, Cozy Smiling, and Starry Woodland), choose your snowfall and fairy-light colors, drag ornaments onto the branches, and add a waving 3D snowman beside the trunk.",
+          "Pick from four cozy illustrated trees (including Snowy Pastel, Gingerbread, Cozy Smiling, and Starry Woodland) in our [Christmas Tree Studio](/create-tree), choose your snowfall and fairy-light colors, drag ornaments onto the branches, and add a waving 3D snowman beside the trunk.",
           "Pair it with soft Christmas piano music and a personal holiday note that unfolds like a real letter when your recipient opens the link.",
         ],
       },
       {
         heading: "2. Pair Your Tree With a Digital Flower Bouquet",
         paragraphs: [
-          "Want to make a long-distance partner, mom, or best friend smile twice? Pair your decorated Christmas tree with a bespoke floral bouquet in one gift bundle link.",
+          "Want to make a long-distance partner, mom, or best friend smile twice? Pair your decorated Christmas tree with a bespoke floral bouquet from the [Bouquet Maker](/create) in one gift bundle link.",
           "At the receiver's end, they see both gifts waiting for them and can unwrap each one at their own pace on any phone or laptop.",
         ],
       },
       {
         heading: "Perfect for Secret Santa, Long-Distance Love & Family Abroad",
         paragraphs: [
-          "No app download or account registration is needed—your gift link opens instantly on WhatsApp, Messenger, Viber, iMessage, or email, anywhere in the world.",
+          "No app download or account registration is needed—your gift link opens instantly on WhatsApp, Messenger, Viber, iMessage, or email, anywhere in the world. Also check our [Christmas Wishes Guide](/blog/merry-christmas-wishes-messages-and-virtual-cards) if you need help writing your note.",
         ],
       },
     ],
@@ -53,6 +141,14 @@ export const blogPosts = [
     publishedAt: "2026-12-02",
     updatedAt: "2026-12-02",
     readingMinutes: 4,
+    cta: {
+      title: "Ready to decorate your own Christmas tree?",
+      subtitle: "Pick a tree, add snow and fairy lights, and customize your 3D snowman.",
+      label: "🎄 Open Christmas Tree Studio →",
+      to: "/create-tree",
+      secondaryLabel: "💐 Pair With a Bouquet",
+      secondaryTo: "/create",
+    },
     keywords: [
       "decorate a christmas tree online",
       "virtual christmas tree maker",
@@ -67,17 +163,17 @@ export const blogPosts = [
         heading: "Turn someone's phone screen into a cozy snow globe",
         paragraphs: [
           "If someone you love lives far away—or can't put up a tree this year—decorating a virtual Christmas tree for them is a sweet, memorable gesture they can open anytime.",
-          "Our Christmas Tree Studio lets you customize every detail so it feels like a tiny animated holiday world built just for them.",
+          "Our [Christmas Tree Studio](/create-tree) lets you customize every detail so it feels like a tiny animated holiday world built just for them.",
         ],
       },
       {
         heading: "Step-by-step: Building your custom Christmas tree",
         paragraphs: [
-          "1. Choose your tree style: Cozy Smiling, Snowy Pastel, Gingerbread Cookie, or Starry Woodland.",
+          "1. Choose your tree style: Cozy Smiling, Snowy Pastel, Gingerbread Cookie, or Starry Woodland in the [Christmas Tree Studio](/create-tree).",
           "2. Pick a scene & snowfall: Switch between Cozy Cream, Starry Night, Pastel Frost, or Pine Cabin with gentle snow, fluffy blizzards, or magic sparkles.",
           "3. Add twinkling fairy lights & drag-and-drop ornaments: Place ruby baubles, candy canes, bows, bells, and gingerbread cookies anywhere on the tree.",
           "4. Add a 3D animated snowman: Choose your favorite snowman, resize it with your fingers, and watch it wave, blink, and glance around.",
-          "5. Write your holiday note & pick Christmas music: Choose from ambient Feliz Navidad piano, O Holy Night, Blue Christmas jazz, or festive carols.",
+          "5. Write your holiday note & pick Christmas music: Choose from ambient Feliz Navidad piano, O Holy Night, Blue Christmas jazz, or festive carols—and optionally pair it with a [flower bouquet](/create).",
         ],
       },
     ],
@@ -89,6 +185,14 @@ export const blogPosts = [
     publishedAt: "2026-12-02",
     updatedAt: "2026-12-02",
     readingMinutes: 5,
+    cta: {
+      title: "Put your favorite Christmas wish on a virtual gift",
+      subtitle: "Add your message to a decorated Christmas tree or an interactive greeting card.",
+      label: "🎄 Decorate a Christmas Tree →",
+      to: "/create-tree",
+      secondaryLabel: "💌 Send a Greeting Card",
+      secondaryTo: "/create-greeting-card",
+    },
     keywords: [
       "merry christmas wishes",
       "merry christmas messages",
@@ -113,14 +217,14 @@ export const blogPosts = [
         paragraphs: [
           "'Wishing you a holiday filled with soft snow, warm laughter, and moments you'll treasure all year.'",
           "'Thank you for making this year brighter just by being in it. Merry Christmas!'",
-          "'Sending you a virtual Christmas tree and a big holiday hug from afar!'",
+          "'Sending you a [virtual Christmas tree](/create-tree) and a [big virtual hug](/create-hug-card) from afar!'",
         ],
       },
       {
         heading: "Maligayang Pasko messages for loved ones in the Philippines & abroad",
         paragraphs: [
           "'Maligayang Pasko! Kahit malayo tayo, sana maramdaman mo ang init ng pagmamahal ko ngayong Pasko.'",
-          "'Isang mahigpit na yakap at munting Christmas tree para sa'yo ngayong Kapaskuhan. Mahal kita!'",
+          "'Isang mahigpit na yakap at munting Christmas tree para sa'yo ngayong Kapaskuhan. Mahal kita!' — pair it with a [custom Christmas tree](/create-tree) or [floral bouquet](/create) in under 60 seconds.",
         ],
       },
     ],

@@ -1,0 +1,143 @@
+{
+  "about": {
+    "browser": "chrome",
+    "version": "22.3.0"
+  },
+  "advanced": {
+    "altMode": true,
+    "escKey": true
+  },
+  "analogstyle": {
+    "background": "#fff2",
+    "border": "#ffff",
+    "face": "none",
+    "hands": "modern",
+    "shape": "round"
+  },
+  "announcements": "major",
+  "backgrounds": {
+    "blur": 13,
+    "bright": 0.87,
+    "color": "#185A63",
+    "fadein": 600,
+    "frequency": "tabs",
+    "images": "bonjourr-images-daylight",
+    "queries": {},
+    "texture": {
+      "type": "none"
+    },
+    "type": "images",
+    "urls": "",
+    "videos": "bonjourr-videos-daylight"
+  },
+  "clock": {
+    "ampm": false,
+    "ampmlabel": false,
+    "analog": false,
+    "seconds": false,
+    "size": 1,
+    "timezone": "auto",
+    "worldclocks": false
+  },
+  "css": "",
+  "dark": "system",
+  "dateformat": "auto",
+  "favicon": "",
+  "font": {
+    "family": "",
+    "size": "14",
+    "system": true,
+    "weight": "400",
+    "weightlist": []
+  },
+  "greeting": "",
+  "greetingscustom": {
+    "afternoon": "",
+    "evening": "",
+    "morning": "",
+    "night": ""
+  },
+  "greetingsize": "3",
+  "greetingsmode": "auto",
+  "hide": {},
+  "lang": "en",
+  "linkbackgrounds": true,
+  "linkgroups": {
+    "groups": [
+      "default"
+    ],
+    "on": false,
+    "pinned": [],
+    "selected": "default",
+    "synced": []
+  },
+  "linkiconradius": 1.1,
+  "linknewtab": false,
+  "linksrow": 6,
+  "linkstyle": "medium",
+  "linktitles": true,
+  "main": true,
+  "move": {
+    "layouts": {},
+    "selection": "single"
+  },
+  "notes": {
+    "align": "left",
+    "on": false,
+    "opacity": 0.1,
+    "width": 40
+  },
+  "pagegap": 1,
+  "pagewidth": 1600,
+  "pomodoro": {
+    "end": 0,
+    "focus": false,
+    "history": [],
+    "mode": "pomodoro",
+    "on": false,
+    "pause": 0,
+    "sound": true,
+    "timeFor": {
+      "break": 300,
+      "longbreak": 1200,
+      "pomodoro": 1500
+    }
+  },
+  "quicklinks": true,
+  "quotes": {
+    "author": false,
+    "frequency": "day",
+    "last": 1796309563261,
+    "on": false,
+    "type": "classic"
+  },
+  "review": -1,
+  "searchbar": {
+    "engine": "default",
+    "newtab": false,
+    "on": false,
+    "opacity": 0.1,
+    "placeholder": "",
+    "request": "",
+    "suggestions": true
+  },
+  "showall": false,
+  "supporters": {
+    "closed": true,
+    "enabled": true,
+    "month": 8
+  },
+  "tabtitle": "",
+  "textShadow": 0.2,
+  "time": true,
+  "weather": {
+    "city": "connaught-place",
+    "forecast": "auto",
+    "geolocation": "approximate",
+    "moreinfo": "none",
+    "provider": "",
+    "temperature": "actual",
+    "unit": "metric"
+  },
+  "worldclocks": []
+}

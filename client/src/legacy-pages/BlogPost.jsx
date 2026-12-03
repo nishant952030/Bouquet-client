@@ -5,6 +5,37 @@ import LanguageSwitcher from "../components/LanguageSwitcher";
 import { applySeo } from "../lib/seo";
 import { blogPosts, getBlogPostBySlug } from "../data/blogPosts";
 
+function renderParagraphWithLinks(text) {
+  const parts = String(text || "").split(/(\[[^\]]+\]\([^)]+\))/g);
+  return parts.map((part, idx) => {
+    const match = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+    if (!match) return part;
+    const [, label, href] = match;
+    if (href.startsWith("http")) {
+      return (
+        <a
+          key={idx}
+          href={href}
+          target="_blank"
+          rel="noreferrer"
+          className="font-semibold text-rose-700 underline decoration-rose-300 underline-offset-2 hover:text-rose-900"
+        >
+          {label}
+        </a>
+      );
+    }
+    return (
+      <Link
+        key={idx}
+        to={href}
+        className="font-semibold text-rose-700 underline decoration-rose-300 underline-offset-2 hover:text-rose-900"
+      >
+        {label}
+      </Link>
+    );
+  });
+}
+
 export default function BlogPost() {
   const { slug = "" } = useParams();
   const { t } = useTranslation();
@@ -161,7 +192,7 @@ export default function BlogPost() {
               <div className="mt-2 space-y-3">
                 {section.paragraphs.map((para) => (
                   <p key={para} className="text-[15px] leading-relaxed text-stone-700">
-                    {para}
+                    {renderParagraphWithLinks(para)}
                   </p>
                 ))}
               </div>
@@ -172,17 +203,27 @@ export default function BlogPost() {
         {/* CTA section */}
         <div className="mt-10 rounded-2xl border border-rose-100 bg-rose-50/60 p-5 text-center">
           <p className="text-lg font-medium text-stone-900" style={{ fontFamily: '"Cormorant Garamond", serif' }}>
-            {t("blogPost.readyTitle", "Ready to create your bouquet?")}
+            {post.cta?.title || t("blogPost.readyTitle", "Ready to create your bouquet?")}
           </p>
           <p className="mt-1 text-sm text-stone-600">
-            {t("blogPost.readySubtitle", "Choose flowers, write your note, and share instantly. No signup needed.")}
+            {post.cta?.subtitle || t("blogPost.readySubtitle", "Choose flowers, write your note, and share instantly. No signup needed.")}
           </p>
-          <Link
-            to="/create"
-            className="mt-3 inline-block rounded-full bg-rose-600 px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-rose-700"
-          >
-            {t("blogPost.createCta", "Create Your Bouquet →")}
-          </Link>
+          <div className="mt-3 flex flex-wrap justify-center gap-2.5">
+            <Link
+              to={post.cta?.to || "/create"}
+              className="inline-block rounded-full bg-rose-600 px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-rose-700"
+            >
+              {post.cta?.label || t("blogPost.createCta", "Create Your Bouquet →")}
+            </Link>
+            {post.cta?.secondaryTo && (
+              <Link
+                to={post.cta.secondaryTo}
+                className="inline-block rounded-full border border-rose-300 bg-white px-5 py-2.5 text-sm font-semibold text-rose-700 transition hover:bg-rose-50"
+              >
+                {post.cta.secondaryLabel}
+              </Link>
+            )}
+          </div>
         </div>
 
         {/* Related posts */}

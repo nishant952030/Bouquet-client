@@ -6,13 +6,13 @@ import { getOrganizationAndWebsiteSchema } from "../src/lib/seoSchemas";
 export const metadata = {
   metadataBase: new URL("https://www.petalsandwords.com"),
   title: {
-    default: "Petals & Words | Send digital gifts that make people smile",
+    default: "Christmas Gift & Virtual Christmas Tree Maker | Petals & Words",
     template: "%s | Petals & Words",
   },
   description:
-    "Create and send thoughtful digital bouquets, greetings, eidi, shagun, and virtual interactive gifts.",
+    "Send a unique Christmas gift online: decorate a cute virtual Christmas tree with snow, fairy lights, a 3D snowman & music—or send a digital flower bouquet.",
   keywords:
-    "digital bouquet, virtual flowers, online bouquet maker, digital greeting card, virtual gift",
+    "christmas gift, christmas gifts, christmas gift ideas, cute christmas gift, unique christmas gift, christmas gifts online, virtual christmas tree maker, decorate christmas tree online, christmas gift for girlfriend, christmas gift for mom, petals and words",
   authors: [{ name: "Petals & Words", url: "https://www.petalsandwords.com" }],
   creator: "Petals & Words",
   openGraph: {

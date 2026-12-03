@@ -432,9 +432,9 @@ export default function HomeClient() {
                   fontWeight: 400,
                 }}
               >
-                Craft a cozy winter scene with a snowy tree, twinkling fairy lights, a big cute
-                snowman, and drag-and-drop ornaments—paired with Christmas piano music and a
-                heartfelt note.
+                Send a unique Christmas gift online in 60 seconds: craft a cozy winter scene with a
+                snowy tree, twinkling fairy lights, a big cute snowman, and ornaments—paired with
+                Christmas piano music, a flower bouquet, and a heartfelt note.
               </p>
 
               <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginBottom: 20 }}>
