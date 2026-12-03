@@ -55,11 +55,15 @@ const ALL_GIFTS = [
 const HOME_FAQS = [
   {
     q: "How do I decorate and send a cute Christmas tree online?",
-    a: "Open the Christmas Tree Studio, pick from four cute illustrated trees, customize falling snow, twinkling fairy lights, and drag-and-drop ornaments, add a holiday note with music, and share your link instantly.",
+    a: "Open the Christmas Tree Studio (/create-tree), pick from four cute illustrated trees, customize falling snow, twinkling fairy lights, a 3D animated snowman, and drag-and-drop ornaments, add a holiday note with Christmas piano music, and share your link instantly.",
   },
   {
-    q: "Is Petals & Words free to use?",
-    a: "Yes! You can design and preview your cute Christmas trees, digital flower bouquets, greeting cards, and virtual hugs for free with no signup required.",
+    q: "What is a good virtual gift for Secret Santa, Monito Monita, or Christmas Eve?",
+    a: "Petals & Words lets you pair a customizable snowy Christmas tree with a digital flower bouquet or wax-seal greeting card in one shareable link—ideal for remote Secret Santa, Monito Monita, Noche Buena, Advent, and long-distance family.",
+  },
+  {
+    q: "Can I send a Christmas tree and a flower bouquet together in one link?",
+    a: "Yes! After decorating your Christmas tree, choose 'Pair with a Bouquet' to add a custom flower bouquet to your Gift Cart. Checkout creates one bundle link where your recipient can unwrap both gifts one by one.",
   },
   {
     q: "How does my recipient open their Christmas gift?",

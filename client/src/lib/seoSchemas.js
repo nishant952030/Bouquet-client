@@ -146,6 +146,22 @@ export function getHomepageSchema() {
           },
           {
             "@type": "Question",
+            "name": "What is a good virtual gift for Secret Santa, Monito Monita, or Christmas Eve?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "On Petals & Words, you can decorate a cute virtual Christmas tree (/create-tree) with falling snow, twinkling fairy lights, a 3D animated snowman, and Christmas piano music—and even pair it with a custom digital flower bouquet (/create) in a single shareable link."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I send a Christmas tree and a flower bouquet together in one link?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes! After decorating your Christmas tree at /create-tree, choose 'Pair with a Bouquet' to add a custom flower bouquet to your Gift Cart. Checkout generates one bundle link where the recipient can unwrap both gifts one by one."
+            }
+          },
+          {
+            "@type": "Question",
             "name": "Do I need to download an app or register an account?",
             "acceptedAnswer": {
               "@type": "Answer",

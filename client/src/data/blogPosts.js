@@ -1,5 +1,97 @@
 export const blogPosts = [
   {
+    slug: "monito-monita-and-pasko-digital-gift-ideas",
+    title: "Best Virtual Monito Monita & Pasko Gift Ideas for Family Abroad",
+    description: "Looking for a thoughtful Monito Monita, Simbang Gabi, or Noche Buena surprise? Send a cute customizable virtual Christmas tree and flower bouquet in one link.",
+    publishedAt: "2026-12-03",
+    updatedAt: "2026-12-03",
+    readingMinutes: 4,
+    cta: {
+      title: "Send a Pasko or Monito Monita surprise in 60 seconds",
+      subtitle: "Decorate a snowy Christmas tree, add Feliz Navidad piano music, and pair it with a bouquet.",
+      label: "🎄 Create Pasko Tree →",
+      to: "/create-tree",
+      secondaryLabel: "💐 Pair With a Bouquet",
+      secondaryTo: "/create",
+    },
+    keywords: [
+      "monito monita gift ideas online",
+      "pasko gift ideas",
+      "maligayang pasko message",
+      "simbang gabi wishes",
+      "noche buena message for family abroad",
+      "paskong pinoy virtual gift",
+      "virtual secret santa gift",
+      "cute christmas gift",
+    ],
+    sections: [
+      {
+        heading: "Quick Answer: What is the best digital gift for Monito Monita or Pasko?",
+        paragraphs: [
+          "The most memorable digital gift for Monito Monita, Simbang Gabi, or Noche Buena is an interactive surprise rather than a plain text message. On [Petals & Words](/), you can [decorate a virtual Christmas tree](/create-tree) with falling snow, twinkling fairy lights, and a waving 3D snowman—and pair it with a [custom digital flower bouquet](/create) in a single shareable link.",
+        ],
+      },
+      {
+        heading: "Why virtual Christmas trees & bouquets work so well for Paskong Pinoy",
+        paragraphs: [
+          "1. Instant delivery anywhere: Works across time zones for OFWs, students, and relatives in Manila, Cebu, Davao, Dubai, Canada, or the US via Messenger, Viber, or WhatsApp.",
+          "2. Personal & heartfelt: Write a Maligayang Pasko or Noche Buena note that unfolds like a real letter, paired with Feliz Navidad piano or O Holy Night music.",
+          "3. Two gifts in one link: Bundle a [decorated Christmas tree](/create-tree) and a [Sampaguita or Rose bouquet](/create) together in your [Gift Cart](/cart).",
+        ],
+      },
+      {
+        heading: "Short Maligayang Pasko & Simbang Gabi wishes you can copy",
+        paragraphs: [
+          "'Maligayang Pasko! Kahit malayo tayo, heto ang munting Christmas tree at yakap mula sa akin.'",
+          "'Happy Noche Buena! Wishing our whole family warmth, laughter, and blessings this Pasko.'",
+          "'Para sa aking Monito/Monita: sana mapangiti ka ng munting Christmas surprise na ito!'",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "christmas-eve-and-advent-tradition-gifts-online",
+    title: "Christmas Eve, Advent & Boxing Day: Meaningful Digital Gifts You Can Send Instantly",
+    description: "From Advent countdowns and St. Nicholas Day to Christmas Eve and Boxing Day, discover how to send a cozy virtual Christmas tree and card in under a minute.",
+    publishedAt: "2026-12-03",
+    updatedAt: "2026-12-03",
+    readingMinutes: 4,
+    cta: {
+      title: "Send an instant Christmas Eve or Advent gift",
+      subtitle: "Customize snow, fairy lights, a 3D snowman, and holiday music—ready in 60 seconds.",
+      label: "🎄 Decorate a Christmas Tree →",
+      to: "/create-tree",
+      secondaryLabel: "💌 Send a Greeting Card",
+      secondaryTo: "/create-greeting-card",
+    },
+    keywords: [
+      "christmas eve wishes",
+      "christmas eve gift",
+      "advent countdown virtual gift",
+      "boxing day wishes",
+      "christmas traditions",
+      "christmas gift ideas",
+      "virtual christmas gift",
+      "last minute christmas gift",
+    ],
+    sections: [
+      {
+        heading: "Quick Answer: How to celebrate December traditions long-distance",
+        paragraphs: [
+          "For Advent, Christmas Eve (Dec 24), or Boxing Day (Dec 26), [Petals & Words](/) lets you send an animated [virtual Christmas tree](/create-tree), a [digital flower bouquet](/create), or a [wax-seal greeting card](/create-greeting-card) via one instant link—no app download or shipping required.",
+        ],
+      },
+      {
+        heading: "Matching your digital gift to each holiday tradition",
+        paragraphs: [
+          "Advent & Early December: Send a [Snowy Pastel Christmas Tree](/create-tree) with gentle snowfall and soft piano music to kick off the holiday countdown.",
+          "Christmas Eve (Noche Buena / Dec 24): Pair a decorated Christmas tree with a [flower bouquet](/create) in one bundle link so loved ones can open both gifts before midnight.",
+          "Boxing Day (Dec 26): Send a warm thank-you [greeting card](/create-greeting-card) or [virtual hug](/create-hug-card) to friends and hosts.",
+        ],
+      },
+    ],
+  },
+  {
     slug: "secret-santa-digital-gift-ideas-online",
     title: "Cute Virtual Secret Santa Gift Ideas (When You're Far Apart)",
     description: "Doing a remote Secret Santa for work, school, or long-distance friends? Send a decorated virtual Christmas tree, custom flower bouquet, or holiday card in 60 seconds.",
