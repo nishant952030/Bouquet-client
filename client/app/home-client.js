@@ -418,11 +418,11 @@ export default function HomeClient() {
                   margin: "0 0 16px",
                 }}
               >
-                Decorate a snowy{" "}
+                Send digital{" "}
                 <em className="shimmer-xmas" style={{ fontStyle: "italic", fontWeight: 500 }}>
-                  Christmas tree
+                  flowers &amp; Christmas trees
                 </em>{" "}
-                &amp; share the magic
+                that feel like you
               </h1>
 
               <p
@@ -436,9 +436,9 @@ export default function HomeClient() {
                   fontWeight: 400,
                 }}
               >
-                Send a unique Christmas gift online in 60 seconds: craft a cozy winter scene with a
-                snowy tree, twinkling fairy lights, a big cute snowman, and ornaments—paired with
-                Christmas piano music, a flower bouquet, and a heartfelt note.
+                Handcraft bespoke digital flower bouquets paired with heartfelt notes—or decorate a
+                snowy Christmas tree with twinkling fairy lights, a big cute snowman, and holiday
+                piano music in 60 seconds.
               </p>
 
               <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginBottom: 20 }}>

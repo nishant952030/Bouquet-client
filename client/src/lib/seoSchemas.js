@@ -72,8 +72,8 @@ export function getHomepageSchema() {
         "@type": "WebPage",
         "@id": `${BASE_URL}/#webpage`,
         "url": BASE_URL,
-        "name": "Cute Christmas Gift & Virtual Christmas Tree | Petals & Words",
-        "description": "Send a thoughtful Christmas gift online in 60 seconds: decorate a snowy virtual Christmas tree with fairy lights & a 3D snowman, or send a custom flower bouquet.",
+        "name": "Free Online Bouquet Maker | Create & Send Digital Flowers & Christmas Gifts",
+        "description": "Send a digital bouquet for birthdays, anniversaries, or just because—or decorate a cute virtual Christmas tree with snow and music. Instant, no signup required.",
         "inLanguage": "en-US",
         "isPartOf": { "@id": `${BASE_URL}/#website` }
       },

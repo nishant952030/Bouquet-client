@@ -5,37 +5,37 @@ const BASE_URL = "https://www.petalsandwords.com";
 
 export const metadata = {
   title: {
-    absolute: "Cute Christmas Gift & Virtual Christmas Tree | Petals & Words",
+    absolute: "Free Online Bouquet Maker | Digital Flowers & Christmas Gifts",
   },
   description:
-    "Send a thoughtful Christmas gift online in 60 seconds: decorate a snowy virtual Christmas tree with fairy lights & a 3D snowman, or send a custom flower bouquet.",
+    "Send a digital bouquet for birthdays, anniversaries, or just because—or decorate a cute virtual Christmas tree with snow & music. Instant, no signup.",
   keywords:
-    "christmas gift, christmas gifts, christmas gift ideas, christmas gifts online, cute christmas gift, unique christmas gift, last minute christmas gift, christmas gift for girlfriend, christmas gift for boyfriend, christmas gift for mom, virtual christmas tree maker, decorate christmas tree online, petals and words",
+    "free online bouquet maker, online bouquet maker, digital bouquet, send digital flowers, virtual bouquet maker, digital flowers with a note, christmas gift, virtual christmas tree, petals and words",
   alternates: {
     canonical: BASE_URL,
   },
   openGraph: {
-    title: "Cute Christmas Gift & Virtual Christmas Tree | Petals & Words",
+    title: "Free Online Bouquet Maker | Digital Flowers & Christmas Gifts",
     description:
-      "Looking for a cute Christmas gift? Decorate a snowy virtual Christmas tree with fairy lights, a 3D snowman & music—or pair it with a digital flower bouquet.",
+      "Create and send digital flower bouquets with a personal note—or decorate a snowy virtual Christmas tree with fairy lights & music. No signup needed.",
     url: BASE_URL,
     siteName: "Petals & Words",
     type: "website",
     images: [
       {
-        url: `${BASE_URL}/christmas-tree-preview.png`,
-        width: 1024,
-        height: 1024,
-        alt: "Cute Christmas Gift & Virtual Christmas Tree - Petals & Words",
+        url: `${BASE_URL}/logo-transparent.png`,
+        width: 512,
+        height: 512,
+        alt: "Petals & Words - Digital Bouquets & Christmas Gifts",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Cute Christmas Gift & Virtual Christmas Tree | Petals & Words",
+    title: "Free Online Bouquet Maker | Digital Flowers & Christmas Gifts",
     description:
-      "Send a unique Christmas gift online: decorate a snowy Christmas tree with fairy lights & a 3D snowman, or send digital flowers with a note.",
-    images: [`${BASE_URL}/christmas-tree-preview.png`],
+      "Send a digital flower bouquet with a note, or decorate a cute virtual Christmas tree online. No signup needed.",
+    images: [`${BASE_URL}/logo-transparent.png`],
   },
 };
 
