@@ -9,6 +9,25 @@ import snowmanCozyBlink from "../assets/christmas/snowman_cozy_blink.png";
 import snowmanCozyWave from "../assets/christmas/snowman_cozy_wave.png";
 import snowmanPastel from "../assets/christmas/snowman_pastel.png";
 import snowmanCocoa from "../assets/christmas/snowman_cocoa.png";
+import giftTeddy from "../assets/christmas/gift_teddy.png";
+import giftCocoa from "../assets/christmas/gift_cocoa.png";
+import giftSnowglobe from "../assets/christmas/gift_snowglobe.png";
+import giftScarf from "../assets/christmas/gift_scarf.png";
+import giftChocolates from "../assets/christmas/gift_chocolates.png";
+import giftItemTeddy from "../assets/christmas/gift_item_teddy.png";
+import giftItemCocoa from "../assets/christmas/gift_item_cocoa.png";
+import giftItemSnowglobe from "../assets/christmas/gift_item_snowglobe.png";
+import giftItemScarf from "../assets/christmas/gift_item_scarf.png";
+import giftItemChocolates from "../assets/christmas/gift_item_chocolates.png";
+import fairylightTopOff from "../assets/christmas/fairylight_top_off.png";
+import fairylightTopWarm1 from "../assets/christmas/fairylight_top_warm_1.png";
+import fairylightTopWarm2 from "../assets/christmas/fairylight_top_warm_2.png";
+import fairylightTopPastel1 from "../assets/christmas/fairylight_top_pastel_1.png";
+import fairylightTopPastel2 from "../assets/christmas/fairylight_top_pastel_2.png";
+import fairylightTopIce1 from "../assets/christmas/fairylight_top_ice_1.png";
+import fairylightTopIce2 from "../assets/christmas/fairylight_top_ice_2.png";
+import fairylightTopFestive1 from "../assets/christmas/fairylight_top_festive_1.png";
+import fairylightTopFestive2 from "../assets/christmas/fairylight_top_festive_2.png";
 
 function resolveImg(mod) {
   return mod && typeof mod === "object" ? mod.src : mod;
@@ -100,26 +119,31 @@ export const LIGHT_MODES = [
     id: "none",
     name: "Lights Off",
     colors: [],
+    garlandFrames: [resolveImg(fairylightTopOff)],
   },
   {
     id: "warm-gold",
     name: "Warm Gold",
     colors: ["#ffe699", "#ffd166", "#fff1b8", "#ffb703"],
+    garlandFrames: [resolveImg(fairylightTopWarm1), resolveImg(fairylightTopWarm2)],
   },
   {
     id: "pastel-rainbow",
     name: "Pastel Glow",
     colors: ["#ffadad", "#ffd6a5", "#fdffb6", "#caffbf", "#a0c4ff", "#ffc6ff"],
+    garlandFrames: [resolveImg(fairylightTopPastel1), resolveImg(fairylightTopPastel2)],
   },
   {
     id: "ice-blue",
     name: "Ice Blue",
     colors: ["#e0f7ff", "#90e0ef", "#caf0f8", "#ffffff"],
+    garlandFrames: [resolveImg(fairylightTopIce1), resolveImg(fairylightTopIce2)],
   },
   {
     id: "classic-festive",
     name: "Red & Green",
     colors: ["#ff595e", "#ffd166", "#52b788", "#ff99c8"],
+    garlandFrames: [resolveImg(fairylightTopFestive1), resolveImg(fairylightTopFestive2)],
   },
 ];
 
@@ -176,8 +200,71 @@ export const SNOWMAN_OPTIONS = [
 export const UNDER_TREE_EXTRAS = [
   { id: "presents", name: "Extra Gifts", emoji: "🎁" },
   { id: "cocoa", name: "Hot Cocoa", emoji: "☕" },
-  { id: "snowman", name: "Mini Snowman", emoji: "⛄" },
+  { id: "snowman", name: "3D Snowman", emoji: "⛄" },
   { id: "bunny", name: "Snow Bunny", emoji: "🐰" },
+];
+
+export const UNDER_TREE_OPENABLE_GIFTS = [
+  {
+    id: "teddy",
+    name: "Cuddly Teddy Bear",
+    shortName: "Teddy",
+    emoji: "🧸",
+    src: resolveImg(giftTeddy),
+    itemSrc: resolveImg(giftItemTeddy),
+    boxColor: "#d94f63",
+    ribbonColor: "#ffd166",
+    accentBg: "linear-gradient(135deg, #fff5f6 0%, #ffe3e8 100%)",
+    note: "A soft cuddly teddy bear to hug whenever you miss me!",
+  },
+  {
+    id: "cocoa",
+    name: "Hot Cocoa & Cookies",
+    shortName: "Cocoa",
+    emoji: "☕",
+    src: resolveImg(giftCocoa),
+    itemSrc: resolveImg(giftItemCocoa),
+    boxColor: "#3b6e52",
+    ribbonColor: "#fff3d6",
+    accentBg: "linear-gradient(135deg, #f3faf5 0%, #dff2e4 100%)",
+    note: "Warm hot cocoa with marshmallows & freshly baked gingerbread!",
+  },
+  {
+    id: "snowglobe",
+    name: "Winter Snow Globe",
+    shortName: "Globe",
+    emoji: "🔮",
+    src: resolveImg(giftSnowglobe),
+    itemSrc: resolveImg(giftItemSnowglobe),
+    boxColor: "#e88da1",
+    ribbonColor: "#ffffff",
+    accentBg: "linear-gradient(135deg, #f3f7ff 0%, #e4eeff 100%)",
+    note: "A tiny magical snow globe filled with Christmas wishes!",
+  },
+  {
+    id: "scarf",
+    name: "Cozy Scarf & Mittens",
+    shortName: "Scarf",
+    emoji: "🧣",
+    src: resolveImg(giftScarf),
+    itemSrc: resolveImg(giftItemScarf),
+    boxColor: "#425f8c",
+    ribbonColor: "#ffd166",
+    accentBg: "linear-gradient(135deg, #f2f6fc 0%, #e1eaf7 100%)",
+    note: "Warm knitted winter scarf & mittens to keep you cozy!",
+  },
+  {
+    id: "chocolates",
+    name: "Holiday Truffles",
+    shortName: "Truffles",
+    emoji: "🍫",
+    src: resolveImg(giftChocolates),
+    itemSrc: resolveImg(giftItemChocolates),
+    boxColor: "#8c3b4a",
+    ribbonColor: "#f4c44e",
+    accentBg: "linear-gradient(135deg, #fdf5f0 0%, #fae6da 100%)",
+    note: "Sweet European-style Christmas chocolates & peppermint bark!",
+  },
 ];
 
 export const CHRISTMAS_NOTE_PRESETS = [

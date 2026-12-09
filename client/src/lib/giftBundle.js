@@ -242,6 +242,9 @@ async function persistChristmasTree(item, createdAt) {
     topperId: typeof payload.topperId === "string" ? payload.topperId : "none",
     decorations: Array.isArray(payload.decorations) ? payload.decorations : [],
     extras: Array.isArray(payload.extras) ? payload.extras : [],
+    openableGifts: Array.isArray(payload.openableGifts)
+      ? payload.openableGifts
+      : ["teddy", "cocoa", "snowglobe"],
     snowmanId: typeof payload.snowmanId === "string" ? payload.snowmanId : "cozy",
     snowmanScale: typeof payload.snowmanScale === "number" ? payload.snowmanScale : 1,
     snowmanPos: payload.snowmanPos && typeof payload.snowmanPos.x === "number" ? payload.snowmanPos : { x: 82, y: 80 },

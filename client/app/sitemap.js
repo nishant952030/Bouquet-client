@@ -54,6 +54,24 @@ export default function sitemap() {
       priority: 0.9,
     },
     {
+      url: `${baseUrl}/virtual-christmas-tree`,
+      lastModified: new Date(),
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/long-distance-christmas-gift`,
+      lastModified: new Date(),
+      changeFrequency: "weekly",
+      priority: 0.85,
+    },
+    {
+      url: `${baseUrl}/es/arbol-de-navidad-virtual`,
+      lastModified: new Date(),
+      changeFrequency: "weekly",
+      priority: 0.85,
+    },
+    {
       url: `${baseUrl}/shagun`,
       lastModified: new Date(),
       changeFrequency: "monthly",

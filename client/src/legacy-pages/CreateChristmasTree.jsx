@@ -15,9 +15,11 @@ import {
   TOPPER_OPTIONS,
   TREE_OPTIONS,
   UNDER_TREE_EXTRAS,
+  UNDER_TREE_OPENABLE_GIFTS,
 } from "../data/christmasTreeCatalog";
 import { addGiftCartItem } from "../lib/giftCart";
 import { loadSavedGiftLinks } from "../lib/giftBundle";
+import { generateNoteWithGrok } from "../lib/grok";
 import { applySeo } from "../lib/seo";
 import { trackEvent } from "../lib/analytics";
 
@@ -52,7 +54,10 @@ export default function CreateChristmasTree() {
       : AUTO_DECORATE_PRESETS.slice(0, 4).map((p) => ({ ...p, uid: makeUid() }))
   );
   const [extras, setExtras] = useState(() =>
-    Array.isArray(draft?.extras) ? draft.extras : ["presents", "snowman"]
+    Array.isArray(draft?.extras) ? draft.extras : ["snowman"]
+  );
+  const [openableGifts, setOpenableGifts] = useState(() =>
+    Array.isArray(draft?.openableGifts) ? draft.openableGifts : ["teddy", "cocoa", "snowglobe"]
   );
   const [snowmanId, setSnowmanId] = useState(() => draft?.snowmanId || "cozy");
   const [snowmanScale, setSnowmanScale] = useState(() =>
@@ -74,6 +79,10 @@ export default function CreateChristmasTree() {
   );
   const [copiedSavedUrl, setCopiedSavedUrl] = useState("");
   const [showPairModal, setShowPairModal] = useState(false);
+  const [showAiWriter, setShowAiWriter] = useState(false);
+  const [aiPrompt, setAiPrompt] = useState("");
+  const [isGeneratingNote, setIsGeneratingNote] = useState(false);
+  const [aiError, setAiError] = useState("");
 
   useEffect(() => {
     applySeo({
@@ -97,6 +106,7 @@ export default function CreateChristmasTree() {
           topperId,
           decorations: decorations.map(({ itemId, x, y, scale }) => ({ itemId, x, y, scale })),
           extras,
+          openableGifts,
           snowmanId,
           snowmanScale,
           snowmanPos,
@@ -107,7 +117,7 @@ export default function CreateChristmasTree() {
         })
       );
     } catch {}
-  }, [treeId, themeId, snowMode, lightMode, topperId, decorations, extras, snowmanId, snowmanScale, snowmanPos, toName, fromName, note, musicTrack]);
+  }, [treeId, themeId, snowMode, lightMode, topperId, decorations, extras, openableGifts, snowmanId, snowmanScale, snowmanPos, toName, fromName, note, musicTrack]);
 
   const handleAddDecoration = (itemId) => {
     // Place new ornament within the tree triangle area
@@ -157,6 +167,10 @@ export default function CreateChristmasTree() {
     setExtras((prev) => (prev.includes(id) ? prev.filter((e) => e !== id) : [...prev, id]));
   };
 
+  const toggleOpenableGift = (id) => {
+    setOpenableGifts((prev) => (prev.includes(id) ? prev.filter((g) => g !== id) : [...prev, id]));
+  };
+
   const buildPayload = () => ({
     v: 1,
     treeId,
@@ -166,6 +180,7 @@ export default function CreateChristmasTree() {
     topperId,
     decorations: decorations.map(({ itemId, x, y, scale }) => ({ itemId, x, y, scale })),
     extras,
+    openableGifts,
     snowmanId,
     snowmanScale,
     snowmanPos,
@@ -281,6 +296,7 @@ export default function CreateChristmasTree() {
               topperId={topperId}
               decorations={decorations}
               extras={extras}
+              openableGifts={openableGifts}
               snowmanId={snowmanId}
               snowmanScale={snowmanScale}
               snowmanPos={snowmanPos}
@@ -514,6 +530,31 @@ export default function CreateChristmasTree() {
               </div>
 
               <div className="mt-3.5 border-t border-stone-100 pt-3">
+                <p className="mb-2 text-[11px] font-bold text-[#705f58]">
+                  🎁 Openable Gifts Under the Tree (tap box to unwrap):
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {UNDER_TREE_OPENABLE_GIFTS.map((g) => {
+                    const active = openableGifts.includes(g.id);
+                    return (
+                      <button
+                        key={g.id}
+                        type="button"
+                        onClick={() => toggleOpenableGift(g.id)}
+                        className={`rounded-full border px-3 py-1.5 text-xs font-bold transition ${
+                          active
+                            ? "border-[#7c3f4f] bg-[#7c3f4f] text-white"
+                            : "border-stone-200 bg-white text-stone-700 hover:border-rose-200"
+                        }`}
+                      >
+                        {g.emoji} {g.name}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="mt-3.5 border-t border-stone-100 pt-3">
                 <p className="mb-2 text-[11px] font-bold text-[#705f58]">Under the tree:</p>
                 <div className="flex flex-wrap gap-2">
                   {UNDER_TREE_EXTRAS.map((u) => {
@@ -581,9 +622,61 @@ export default function CreateChristmasTree() {
 
             {/* 6. Note & Music */}
             <section className="rounded-3xl border border-white bg-white/85 p-5 shadow-sm backdrop-blur-md">
-              <h2 className="mb-3 text-xs font-extrabold uppercase tracking-widest text-[#a65d5d]">
-                6. Holiday Note &amp; Music
-              </h2>
+              <div className="mb-3 flex items-center justify-between gap-2">
+                <h2 className="text-xs font-extrabold uppercase tracking-widest text-[#a65d5d]">
+                  6. Holiday Note &amp; Music
+                </h2>
+                <button
+                  type="button"
+                  onClick={() => setShowAiWriter((v) => !v)}
+                  className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-sky-500 to-blue-600 px-3 py-1 text-[11px] font-bold text-white shadow-sm transition hover:opacity-95"
+                >
+                  ✨ AI Message Writer
+                </button>
+              </div>
+
+              {showAiWriter && (
+                <div className="mb-3 rounded-2xl border border-sky-100 bg-[#f5faff] p-3">
+                  <p className="mb-1.5 text-xs font-semibold text-sky-800">
+                    Who is this Christmas tree for? I’ll write a warm holiday note for you.
+                  </p>
+                  <div className="flex gap-2">
+                    <input
+                      type="text"
+                      value={aiPrompt}
+                      onChange={(e) => setAiPrompt(e.target.value)}
+                      placeholder="e.g. Long-distance girlfriend missing home this Christmas"
+                      className="flex-1 rounded-xl border border-sky-200 bg-white px-3 py-2 text-xs outline-none focus:border-sky-400"
+                    />
+                    <button
+                      type="button"
+                      disabled={isGeneratingNote || !aiPrompt.trim()}
+                      onClick={async () => {
+                        setIsGeneratingNote(true);
+                        setAiError("");
+                        try {
+                          const generated = await generateNoteWithGrok({
+                            situation: `Christmas holiday note: ${aiPrompt.trim()}`,
+                          });
+                          if (generated) {
+                            setNote(generated.slice(0, 280));
+                            setShowAiWriter(false);
+                            setAiPrompt("");
+                          }
+                        } catch (err) {
+                          setAiError(err?.message || "Could not generate note.");
+                        } finally {
+                          setIsGeneratingNote(false);
+                        }
+                      }}
+                      className="rounded-xl bg-sky-600 px-3.5 py-2 text-xs font-bold text-white hover:bg-sky-700 disabled:opacity-50"
+                    >
+                      {isGeneratingNote ? "Writing..." : "Write"}
+                    </button>
+                  </div>
+                  {aiError && <p className="mt-1 text-[11px] text-rose-600">{aiError}</p>}
+                </div>
+              )}
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <input
                   type="text"

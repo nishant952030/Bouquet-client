@@ -231,9 +231,28 @@ export default function HomeClient() {
         .dot-ctrl{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.76);border:1px solid rgba(214,194,193,.55);cursor:pointer;display:flex;align-items:center;justify-content:center;color:#602d2d;transition:all .18s;flex-shrink:0}
         .dot-ctrl:hover{background:#fff}
 
-        .hero-split{display:grid;grid-template-columns:1fr;gap:28px;align-items:center}
+        .hero-split{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:center}
+        .hero-split > *{min-width:0}
         @media(min-width:920px){
-          .hero-split{grid-template-columns:1.08fr 0.92fr;gap:36px;text-align:left}
+          .hero-split{grid-template-columns:minmax(0,1.08fr) minmax(0,0.92fr);gap:36px;text-align:left}
+        }
+        .hero-main{position:relative;z-index:10;padding:108px 16px 56px;max-width:1160px;margin:0 auto}
+        .hero-card{margin:0 auto 40px;border-radius:36px;padding:clamp(22px,4.5vw,48px);position:relative;overflow:hidden;box-shadow:0 24px 64px rgba(124,67,67,.10);animation:slideInUp .7s cubic-bezier(.22,1,.36,1) both}
+        .hero-badge{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:6px 14px;border-radius:9999px;background:rgba(255,255,255,.88);border:1px solid rgba(182,70,86,.22);box-shadow:0 2px 10px rgba(124,67,67,.06);margin-bottom:16px;max-width:100%}
+        .hero-badge-text{font-family:Montserrat,sans-serif;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#7c3f4f;white-space:nowrap}
+        .hero-title{font-family:'Playfair Display',serif;font-size:clamp(1.85rem,4.5vw,3.3rem);line-height:1.14;font-weight:600;color:#2f1318;margin:0 0 14px;overflow-wrap:break-word}
+        .hero-desc{font-family:Montserrat,sans-serif;font-size:15.5px;line-height:1.72;color:#524343;max-width:520px;margin:0 0 24px;font-weight:400}
+        .hero-ctas{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+        @media (max-width: 640px) {
+          .hero-main{padding:78px 12px 44px}
+          .hero-card{border-radius:28px;padding:18px 16px 22px;margin-bottom:28px}
+          .hero-badge{padding:5px 11px;gap:6px;margin-bottom:12px}
+          .hero-badge-text{font-size:9.5px;letter-spacing:.09em}
+          .hero-title{font-size:1.72rem;line-height:1.15;margin-bottom:10px}
+          .hero-desc{font-size:13.8px;line-height:1.6;margin-bottom:18px}
+          .hero-ctas{gap:8px;margin-bottom:12px}
+          .hero-cta-primary{width:100%;padding:12px 20px !important;font-size:13.5px !important}
+          .hero-cta-secondary{flex:1 1 auto;padding:11px 16px !important;font-size:13px !important}
         }
 
         .home-header{position:fixed;top:14px;left:14px;right:14px;z-index:40;border-radius:9999px;box-shadow:0 8px 32px rgba(124,67,67,.08);max-width:1200px;margin:0 auto}
@@ -333,20 +352,9 @@ export default function HomeClient() {
         </div>
       </header>
 
-      <main style={{ position: "relative", zIndex: 10, padding: "110px 16px 56px", maxWidth: 1160, margin: "0 auto" }}>
+      <main className="hero-main">
         {/* Aesthetic Winter Wonderland Hero */}
-        <section
-          className="glass"
-          style={{
-            margin: "0 auto 40px",
-            borderRadius: 38,
-            padding: "clamp(24px, 4.5vw, 48px)",
-            position: "relative",
-            overflow: "hidden",
-            boxShadow: "0 24px 64px rgba(124,67,67,.10)",
-            animation: "slideInUp .7s cubic-bezier(.22,1,.36,1) both",
-          }}
-        >
+        <section className="glass hero-card">
           {/* Draped Fairy Lights Garland along top edge */}
           <div
             aria-hidden="true"
@@ -379,45 +387,15 @@ export default function HomeClient() {
           <div className="hero-split" style={{ marginTop: 14 }}>
             {/* Left Copy & CTAs */}
             <div>
-              <div
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: 8,
-                  padding: "6px 16px",
-                  borderRadius: 9999,
-                  background: "rgba(255,255,255,.88)",
-                  border: "1px solid rgba(182,70,86,.22)",
-                  boxShadow: "0 2px 10px rgba(124,67,67,.06)",
-                  marginBottom: 18,
-                }}
-              >
-                <span style={{ fontSize: 14 }}>🎄</span>
-                <span
-                  style={{
-                    fontFamily: "Montserrat,sans-serif",
-                    fontSize: 11,
-                    fontWeight: 700,
-                    letterSpacing: ".16em",
-                    textTransform: "uppercase",
-                    color: "#7c3f4f",
-                  }}
-                >
+              <div className="hero-badge">
+                <span style={{ fontSize: 13 }}>🎄</span>
+                <span className="hero-badge-text">
                   Holiday Edition · Christmas 2026
                 </span>
-                <span style={{ fontSize: 14 }}>⛄</span>
+                <span style={{ fontSize: 13 }}>⛄</span>
               </div>
 
-              <h1
-                style={{
-                  fontFamily: "'Playfair Display',serif",
-                  fontSize: "clamp(2.1rem,4.5vw,3.3rem)",
-                  lineHeight: 1.14,
-                  fontWeight: 600,
-                  color: "#2f1318",
-                  margin: "0 0 16px",
-                }}
-              >
+              <h1 className="hero-title">
                 Send digital{" "}
                 <em className="shimmer-xmas" style={{ fontStyle: "italic", fontWeight: 500 }}>
                   flowers &amp; Christmas trees
@@ -425,33 +403,23 @@ export default function HomeClient() {
                 that feel like you
               </h1>
 
-              <p
-                style={{
-                  fontFamily: "Montserrat,sans-serif",
-                  fontSize: 15.5,
-                  lineHeight: 1.75,
-                  color: "#524343",
-                  maxWidth: 520,
-                  margin: "0 0 26px",
-                  fontWeight: 400,
-                }}
-              >
+              <p className="hero-desc">
                 Handcraft bespoke digital flower bouquets paired with heartfelt notes—or decorate a
                 snowy Christmas tree with twinkling fairy lights, a big cute snowman, and holiday
                 piano music in 60 seconds.
               </p>
 
-              <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginBottom: 20 }}>
-                <Link href="/create-tree" className="btn-pine" style={{ padding: "14px 28px", fontSize: 14 }}>
+              <div className="hero-ctas">
+                <Link href="/create-tree" className="btn-pine hero-cta-primary" style={{ padding: "14px 28px", fontSize: 14 }}>
                   <span>🎄</span> Decorate a Christmas Tree
                   <span className="ms" style={{ fontSize: 18 }}>arrow_forward</span>
                 </Link>
-                <Link href="/create" className="btn-festive" style={{ padding: "14px 24px", fontSize: 14 }}>
+                <Link href="/create" className="btn-festive hero-cta-secondary" style={{ padding: "14px 24px", fontSize: 14 }}>
                   <span>💐</span> Make a Bouquet
                 </Link>
                 <button
                   type="button"
-                  className="btn-glass-s"
+                  className="btn-glass-s hero-cta-secondary"
                   style={{ padding: "13px 20px", fontSize: 13.5 }}
                   onClick={() => setModalOpen(true)}
                 >

@@ -238,6 +238,11 @@ export default function ViewChristmasTree() {
             topperId={treeData.topperId}
             decorations={treeData.decorations || []}
             extras={treeData.extras || []}
+            openableGifts={
+              Array.isArray(treeData.openableGifts)
+                ? treeData.openableGifts
+                : ["teddy", "cocoa", "snowglobe"]
+            }
             snowmanId={treeData.snowmanId || "cozy"}
             snowmanScale={typeof treeData.snowmanScale === "number" ? treeData.snowmanScale : 1}
             snowmanPos={treeData.snowmanPos || { x: 82, y: 80 }}
