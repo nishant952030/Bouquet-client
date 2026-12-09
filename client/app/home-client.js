@@ -4,10 +4,11 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTranslation } from "react-i18next";
-import LanguageSwitcher from "../src/components/LanguageSwitcher";
+import { ShoppingCart } from "lucide-react";
 import ChristmasTreeStage from "../src/components/ChristmasTreeStage";
 import { blogPosts } from "../src/data/blogPosts";
 import { AUTO_DECORATE_PRESETS, TREE_OPTIONS } from "../src/data/christmasTreeCatalog";
+import { loadGiftCart } from "../src/lib/giftCart";
 
 const ALL_GIFTS = [
   {
@@ -126,7 +127,7 @@ function useCountry() {
       const locale = String(navigator?.language || "").toUpperCase();
       if (tz === "Asia/Manila" || locale.includes("-PH")) return "PH";
       if (tz === "Asia/Kolkata" || tz === "Asia/Calcutta" || locale.includes("-IN")) return "IN";
-    } catch {}
+    } catch { }
     return null;
   });
 
@@ -137,7 +138,7 @@ function useCountry() {
       .then((d) => {
         if (d?.country) setCountry(d.country);
       })
-      .catch(() => {});
+      .catch(() => { });
   }, [country]);
 
   return country;
@@ -163,6 +164,17 @@ export default function HomeClient() {
   const [isSliding, setIsSliding] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
   const [openFaq, setOpenFaq] = useState(0);
+  const [cartCount, setCartCount] = useState(() => loadGiftCart().length);
+
+  useEffect(() => {
+    const updateCount = () => setCartCount(loadGiftCart().length);
+    window.addEventListener("gift-cart-updated", updateCount);
+    window.addEventListener("storage", updateCount);
+    return () => {
+      window.removeEventListener("gift-cart-updated", updateCount);
+      window.removeEventListener("storage", updateCount);
+    };
+  }, []);
 
   // Interactive Hero Winter Scene state
   const [heroTreeIdx, setHeroTreeIdx] = useState(1); // Default to Snowy Pastel Tree
@@ -343,11 +355,50 @@ export default function HomeClient() {
             <Link href="/blog" className="home-blog-link">
               Blog
             </Link>
-            <LanguageSwitcher />
-            <button className="btn-festive home-btn-gift" onClick={() => setModalOpen(true)}>
-              <span className="ms" style={{ fontSize: 16 }}>redeem</span>
-              <span>Send a Gift</span>
-            </button>
+            <Link
+              href="/cart"
+              aria-label="View Cart"
+              title="Gift Cart"
+              style={{
+                position: "relative",
+                display: "inline-flex",
+                alignItems: "center",
+                justifyContent: "center",
+                width: 38,
+                height: 38,
+                borderRadius: "9999px",
+                background: "rgba(255,255,255,0.92)",
+                border: "1px solid rgba(214,194,193,0.75)",
+                color: "#5c2d33",
+                textDecoration: "none",
+                boxShadow: "0 2px 10px rgba(124,67,67,0.08)",
+              }}
+            >
+              <ShoppingCart size={18} />
+              {cartCount > 0 && (
+                <span
+                  style={{
+                    position: "absolute",
+                    top: -4,
+                    right: -4,
+                    minWidth: 18,
+                    height: 18,
+                    padding: "0 4px",
+                    borderRadius: 9999,
+                    background: "#be185d",
+                    color: "#fff",
+                    fontSize: 10.5,
+                    fontWeight: 800,
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    boxShadow: "0 2px 6px rgba(190,24,93,0.35)",
+                  }}
+                >
+                  {cartCount}
+                </span>
+              )}
+            </Link>
           </div>
         </div>
       </header>

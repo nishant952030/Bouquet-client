@@ -17,12 +17,19 @@ export default function FloatingCart() {
 
   const pathname = typeof window !== "undefined" ? window.location.pathname : "";
 
-  // Hide the floating cart on the cart page itself, or if it's empty.
-  if (count === 0 || pathname === "/cart") return null;
+  // Hide the floating cart on pages that already have a navbar cart (or when empty).
+  const navbarCartRoutes = new Set([
+    "/",
+    "/cart",
+    "/create-tree",
+    "/create-greeting-card",
+    "/create-hug-card",
+  ]);
+  if (count === 0 || navbarCartRoutes.has(pathname)) return null;
 
   return (
-    <a 
-      href="/cart" 
+    <a
+      href="/cart"
       style={{
         position: "fixed",
         bottom: "2rem",

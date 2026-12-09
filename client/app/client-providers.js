@@ -5,7 +5,6 @@ import { usePathname, useSearchParams } from "next/navigation";
 import { initGoogleAnalytics, trackPageView } from "../src/lib/analytics";
 import { trackPageViewFirestore } from "../src/lib/tracker";
 import FloatingCart from "../src/components/FloatingCart";
-import FeedbackWidget from "../src/components/FeedbackWidget";
 
 function AppTrafficTracker() {
   const pathname = usePathname();
@@ -81,7 +80,6 @@ export default function ClientProviders({ children }) {
       </Suspense>
       {children}
       <FloatingCart />
-      <FeedbackWidget />
     </Suspense>
   );
 }

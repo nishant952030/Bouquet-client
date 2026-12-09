@@ -29,7 +29,6 @@ import useDirection from "./hooks/useDirection.js";
 import { initGoogleAnalytics, trackPageView } from "./lib/analytics.js";
 import { trackPageViewFirestore } from "./lib/tracker.js";
 
-import FeedbackWidget from "./components/FeedbackWidget.jsx";
 import FloatingCart from "./components/FloatingCart.jsx";
 
 // ✅ PAGE TRACKER
@@ -120,7 +119,6 @@ export default function App() {
       </Routes>
 
       <FloatingCart />
-      <FeedbackWidget />
     </BrowserRouter>
   );
 }

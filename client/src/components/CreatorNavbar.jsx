@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { ShoppingCart } from "lucide-react";
-import LanguageSwitcher from "./LanguageSwitcher.jsx";
 import { loadGiftCart } from "../lib/giftCart.js";
 
 export default function CreatorNavbar({ showCart = true, backLink = "/", backText }) {
@@ -40,7 +39,7 @@ export default function CreatorNavbar({ showCart = true, backLink = "/", backTex
           />
         </Link>
 
-        {/* Right: Cart & Language Switcher */}
+        {/* Right: Cart */}
         <div className="flex items-center gap-2 sm:gap-3">
           {showCart && (
             <Link
@@ -56,8 +55,6 @@ export default function CreatorNavbar({ showCart = true, backLink = "/", backTex
               )}
             </Link>
           )}
-
-          <LanguageSwitcher />
         </div>
       </div>
     </header>
