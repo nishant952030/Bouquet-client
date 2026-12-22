@@ -7,7 +7,6 @@ import { applySeo } from "../lib/seo";
 import MusicPlayer from "../components/MusicPlayer";
 
 const CSS = `
-  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap');
   *,*::before,*::after{box-sizing:border-box}
   .gb-root{min-height:100vh;background:#fbf9f5;color:#2f2824;font-family:'Manrope',sans-serif;overflow-x:hidden}
   .gb-header{position:sticky;top:0;z-index:30;background:rgba(251,249,245,.9);backdrop-filter:blur(18px);border-bottom:1px solid rgba(97,75,61,.08)}

@@ -151,7 +151,6 @@ export default function SenderYard() {
   return (
     <div className="pet-yard-root min-h-screen pb-20 bg-[#fff5f6] font-sans flex flex-col items-center">
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Manrope:wght@400;500;600;700;800&display=swap');
         
         .pet-yard-root {
           font-family: 'Manrope', sans-serif;

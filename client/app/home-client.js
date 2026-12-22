@@ -4,11 +4,13 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTranslation } from "react-i18next";
-import { ShoppingCart } from "lucide-react";
-import ChristmasTreeStage from "../src/components/ChristmasTreeStage";
+import Navbar from "../src/components/Navbar";
 import { blogPosts } from "../src/data/blogPosts";
-import { AUTO_DECORATE_PRESETS, TREE_OPTIONS } from "../src/data/christmasTreeCatalog";
-import { loadGiftCart } from "../src/lib/giftCart";
+import {
+  SNOWMAN_OPTIONS,
+  TREE_OPTIONS,
+  UNDER_TREE_OPENABLE_GIFTS,
+} from "../src/data/christmasTreeCatalog";
 
 const ALL_GIFTS = [
   {
@@ -114,11 +116,6 @@ const SNOWFLAKES = [
   { left: "93%", size: 11, dur: "18s", delay: "1.5s", char: "❄️" },
 ];
 
-const HERO_DECORATIONS = AUTO_DECORATE_PRESETS.slice(0, 7).map((item, idx) => ({
-  ...item,
-  uid: `hero-deco-${idx}`,
-}));
-
 function useCountry() {
   const [country, setCountry] = useState(() => {
     if (typeof window === "undefined") return null;
@@ -164,22 +161,9 @@ export default function HomeClient() {
   const [isSliding, setIsSliding] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
   const [openFaq, setOpenFaq] = useState(0);
-  const [cartCount, setCartCount] = useState(() => loadGiftCart().length);
-
-  useEffect(() => {
-    const updateCount = () => setCartCount(loadGiftCart().length);
-    window.addEventListener("gift-cart-updated", updateCount);
-    window.addEventListener("storage", updateCount);
-    return () => {
-      window.removeEventListener("gift-cart-updated", updateCount);
-      window.removeEventListener("storage", updateCount);
-    };
-  }, []);
 
   // Interactive Hero Winter Scene state
   const [heroTreeIdx, setHeroTreeIdx] = useState(1); // Default to Snowy Pastel Tree
-  const [heroLights, setHeroLights] = useState("warm-gold");
-  const [heroBurst, setHeroBurst] = useState(0);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -213,7 +197,6 @@ export default function HomeClient() {
       }}
     >
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700;800&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap');
         .ms{font-family:'Material Symbols Outlined';font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 24;display:inline-block;vertical-align:middle;line-height:1}
         .ms-fill{font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24}
         @keyframes homeSnow{0%{transform:translateY(-20px) translateX(0) rotate(0deg);opacity:0}15%{opacity:.8}85%{opacity:.55}100%{transform:translateY(105vh) translateX(48px) rotate(220deg);opacity:0}}
@@ -243,28 +226,44 @@ export default function HomeClient() {
         .dot-ctrl{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.76);border:1px solid rgba(214,194,193,.55);cursor:pointer;display:flex;align-items:center;justify-content:center;color:#602d2d;transition:all .18s;flex-shrink:0}
         .dot-ctrl:hover{background:#fff}
 
-        .hero-split{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:center}
+        .hero-split{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:center;text-align:center}
         .hero-split > *{min-width:0}
         @media(min-width:920px){
-          .hero-split{grid-template-columns:minmax(0,1.08fr) minmax(0,0.92fr);gap:36px;text-align:left}
+          .hero-split{grid-template-columns:minmax(0,1.02fr) minmax(0,0.98fr);gap:40px;text-align:left}
         }
-        .hero-main{position:relative;z-index:10;padding:108px 16px 56px;max-width:1160px;margin:0 auto}
-        .hero-card{margin:0 auto 40px;border-radius:36px;padding:clamp(22px,4.5vw,48px);position:relative;overflow:hidden;box-shadow:0 24px 64px rgba(124,67,67,.10);animation:slideInUp .7s cubic-bezier(.22,1,.36,1) both}
-        .hero-badge{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:6px 14px;border-radius:9999px;background:rgba(255,255,255,.88);border:1px solid rgba(182,70,86,.22);box-shadow:0 2px 10px rgba(124,67,67,.06);margin-bottom:16px;max-width:100%}
-        .hero-badge-text{font-family:Montserrat,sans-serif;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#7c3f4f;white-space:nowrap}
-        .hero-title{font-family:'Playfair Display',serif;font-size:clamp(1.85rem,4.5vw,3.3rem);line-height:1.14;font-weight:600;color:#2f1318;margin:0 0 14px;overflow-wrap:break-word}
-        .hero-desc{font-family:Montserrat,sans-serif;font-size:15.5px;line-height:1.72;color:#524343;max-width:520px;margin:0 0 24px;font-weight:400}
-        .hero-ctas{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+        .hero-main{position:relative;z-index:10;padding:24px 16px 48px;max-width:1120px;margin:0 auto}
+        .hero-open{margin:0 auto 32px;padding:6px 0 12px;position:relative;animation:slideInUp .65s cubic-bezier(.22,1,.36,1) both}
+        .hero-badge{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:4px 12px;border-radius:9999px;background:rgba(255,255,255,0.82);border:1px solid rgba(182,70,86,0.18);box-shadow:0 2px 10px rgba(130,80,90,0.06);margin-bottom:12px;max-width:100%}
+        .hero-badge-text{font-family:Montserrat,sans-serif;font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#8b3f52;white-space:nowrap}
+        .hero-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.6rem);line-height:1.08;font-weight:600;color:#2f1820;margin:0 0 10px;letter-spacing:-0.015em}
+        .hero-desc{font-family:Montserrat,sans-serif;font-size:14.5px;line-height:1.55;color:#665154;max-width:420px;margin:0 auto 20px;font-weight:400}
+        .hero-ctas{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center;margin-bottom:14px}
+        .hero-cta-primary{background:linear-gradient(160deg,#9f3d4f 0%,#732737 100%);color:#fffaf5;font-family:'Montserrat',sans-serif;font-weight:600;letter-spacing:.025em;border-radius:9999px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 26px;font-size:13.2px;border:1px solid rgba(255,255,255,0.16);box-shadow:inset 0 1px 0 rgba(255,255,255,0.22),0 10px 24px -8px rgba(115,39,55,0.52);text-decoration:none;transition:transform .22s ease,box-shadow .22s ease,filter .22s ease}
+        .hero-cta-primary:hover{transform:translateY(-1.5px);filter:brightness(1.04);box-shadow:inset 0 1px 0 rgba(255,255,255,0.28),0 14px 28px -8px rgba(115,39,55,0.58)}
+        .hero-cta-secondary{background:rgba(255,255,255,0.48);color:#6a2b38;border:1px solid rgba(115,39,55,0.25);border-radius:9999px;font-family:'Montserrat',sans-serif;font-weight:600;letter-spacing:.02em;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:12px 22px;font-size:13px;text-decoration:none;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 4px 14px -6px rgba(115,39,55,0.12);transition:background .22s ease,border-color .22s ease,transform .22s ease}
+        .hero-cta-secondary:hover{background:rgba(255,255,255,0.82);border-color:rgba(115,39,55,0.4);transform:translateY(-1.5px)}
+        .hero-meta{font-family:Montserrat,sans-serif;font-size:11.5px;color:#8a7275;margin:0;letter-spacing:.02em}
+        .hero-mini-btn{background:rgba(255,255,255,0.86);color:#5c2d38;border:1px solid rgba(166,93,93,0.2);border-radius:9999px;font-family:'Montserrat',sans-serif;font-weight:600;padding:6px 13px;font-size:11.5px;cursor:pointer;box-shadow:0 2px 10px rgba(130,80,90,0.06);transition:background .18s}
+        .hero-mini-btn:hover{background:#fff}
+        .hero-tree-scene{position:relative;width:100%;max-width:340px;height:310px;margin:0 auto;display:flex;align-items:flex-end;justify-content:center}
+        .hero-tree-img{position:relative;z-index:2;max-height:295px;width:auto;max-width:82%;object-fit:contain;animation:treeBob 4.2s ease-in-out infinite;filter:drop-shadow(0 14px 22px rgba(70,45,55,0.16))}
+        .hero-tree-shadow{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:62%;height:22px;border-radius:9999px;background:radial-gradient(ellipse at center,rgba(90,65,75,0.22) 0%,rgba(90,65,75,0) 72%);z-index:1;pointer-events:none}
+        .hero-snowman-img{position:absolute;right:4%;bottom:12px;z-index:3;width:86px;height:auto;object-fit:contain;animation:treeBob 3.6s ease-in-out -1s infinite;filter:drop-shadow(0 8px 14px rgba(60,55,75,0.18))}
+        .hero-gift-img{position:absolute;bottom:14px;z-index:3;width:44px;height:44px;object-fit:contain;filter:drop-shadow(0 5px 8px rgba(65,45,50,0.18))}
+        @media(min-width:920px){
+          .hero-desc{margin-left:0;margin-right:0}
+          .hero-ctas{justify-content:flex-start}
+          .hero-tree-scene{max-width:440px;height:410px}
+          .hero-tree-img{max-height:395px}
+          .hero-snowman-img{width:112px;right:2%;bottom:14px}
+          .hero-gift-img{width:54px;height:54px;bottom:16px}
+        }
         @media (max-width: 640px) {
-          .hero-main{padding:78px 12px 44px}
-          .hero-card{border-radius:28px;padding:18px 16px 22px;margin-bottom:28px}
-          .hero-badge{padding:5px 11px;gap:6px;margin-bottom:12px}
-          .hero-badge-text{font-size:9.5px;letter-spacing:.09em}
-          .hero-title{font-size:1.72rem;line-height:1.15;margin-bottom:10px}
-          .hero-desc{font-size:13.8px;line-height:1.6;margin-bottom:18px}
-          .hero-ctas{gap:8px;margin-bottom:12px}
-          .hero-cta-primary{width:100%;padding:12px 20px !important;font-size:13.5px !important}
-          .hero-cta-secondary{flex:1 1 auto;padding:11px 16px !important;font-size:13px !important}
+          .hero-main{padding:18px 14px 36px}
+          .hero-open{margin-bottom:24px}
+          .hero-title{font-size:1.95rem}
+          .hero-desc{font-size:13.5px;margin-bottom:16px}
+          .hero-cta-primary,.hero-cta-secondary{padding:11px 18px;font-size:13px}
         }
 
         .home-header{position:fixed;top:14px;left:14px;right:14px;z-index:40;border-radius:9999px;box-shadow:0 8px 32px rgba(124,67,67,.08);max-width:1200px;margin:0 auto}
@@ -294,9 +293,8 @@ export default function HomeClient() {
             transform: "translateX(-50%)",
             width: 960,
             height: 750,
-            background: "radial-gradient(circle, rgba(244,180,188,.22) 0%, transparent 70%)",
+            background: "radial-gradient(circle, rgba(244,180,188,.26) 0%, transparent 70%)",
             borderRadius: "50%",
-            filter: "blur(60px)",
           }}
         />
         <div
@@ -306,9 +304,8 @@ export default function HomeClient() {
             left: "-10%",
             width: 550,
             height: 550,
-            background: "rgba(165, 214, 185, 0.18)",
+            background: "radial-gradient(circle, rgba(165, 214, 185, 0.22) 0%, transparent 70%)",
             borderRadius: "50%",
-            filter: "blur(60px)",
           }}
         />
         <div
@@ -318,9 +315,8 @@ export default function HomeClient() {
             right: "-5%",
             width: 600,
             height: 600,
-            background: "rgba(195, 224, 250, 0.3)",
+            background: "radial-gradient(circle, rgba(195, 224, 250, 0.32) 0%, transparent 70%)",
             borderRadius: "50%",
-            filter: "blur(60px)",
           }}
         />
         {SNOWFLAKES.map((s, idx) => (
@@ -339,203 +335,108 @@ export default function HomeClient() {
         ))}
       </div>
 
-      {/* Navbar */}
-      <header className="glass2 home-header">
-        <div className="home-header-inner">
-          <Link href="/" style={{ display: "flex", alignItems: "center" }}>
-            <img src="/logo-transparent.png" alt="Petals and Words" className="home-header-logo" />
-          </Link>
-          <div className="home-header-right">
-            <Link href="/create-tree" className="home-blog-link">
-              🎄 Christmas Tree
-            </Link>
-            <Link href="/create" className="home-blog-link">
-              💐 Bouquets
-            </Link>
-            <Link href="/blog" className="home-blog-link">
-              Blog
-            </Link>
-            <Link
-              href="/cart"
-              aria-label="View Cart"
-              title="Gift Cart"
-              style={{
-                position: "relative",
-                display: "inline-flex",
-                alignItems: "center",
-                justifyContent: "center",
-                width: 38,
-                height: 38,
-                borderRadius: "9999px",
-                background: "rgba(255,255,255,0.92)",
-                border: "1px solid rgba(214,194,193,0.75)",
-                color: "#5c2d33",
-                textDecoration: "none",
-                boxShadow: "0 2px 10px rgba(124,67,67,0.08)",
-              }}
-            >
-              <ShoppingCart size={18} />
-              {cartCount > 0 && (
-                <span
-                  style={{
-                    position: "absolute",
-                    top: -4,
-                    right: -4,
-                    minWidth: 18,
-                    height: 18,
-                    padding: "0 4px",
-                    borderRadius: 9999,
-                    background: "#be185d",
-                    color: "#fff",
-                    fontSize: 10.5,
-                    fontWeight: 800,
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    boxShadow: "0 2px 6px rgba(190,24,93,0.35)",
-                  }}
-                >
-                  {cartCount}
-                </span>
-              )}
-            </Link>
-          </div>
-        </div>
-      </header>
+      {/* Shared Navbar */}
+      <Navbar />
 
       <main className="hero-main">
-        {/* Aesthetic Winter Wonderland Hero */}
-        <section className="glass hero-card">
-          {/* Draped Fairy Lights Garland along top edge */}
-          <div
-            aria-hidden="true"
-            style={{
-              position: "absolute",
-              top: 0,
-              left: 0,
-              right: 0,
-              display: "flex",
-              justifyContent: "space-around",
-              padding: "10px 24px 0",
-              borderTop: "2px dashed rgba(210, 175, 130, 0.38)",
-              pointerEvents: "none",
-            }}
-          >
-            {GARLAND_BULBS.map((color, idx) => (
-              <span
-                key={idx}
-                className="garland-bulb"
-                style={{
-                  backgroundColor: color,
-                  boxShadow: `0 0 10px 2px ${color}`,
-                  animationDelay: `${idx * 0.18}s`,
-                  transform: idx % 2 === 0 ? "translateY(2px)" : "translateY(6px)",
-                }}
-              />
-            ))}
-          </div>
-
-          <div className="hero-split" style={{ marginTop: 14 }}>
-            {/* Left Copy & CTAs */}
+        {/* Open, Frameless Mobile-First Snowy Hero */}
+        <section className="hero-open">
+          <div className="hero-split">
+            {/* Minimal Copy & CTAs */}
             <div>
               <div className="hero-badge">
-                <span style={{ fontSize: 13 }}>🎄</span>
-                <span className="hero-badge-text">
-                  Holiday Edition · Christmas 2026
-                </span>
-                <span style={{ fontSize: 13 }}>⛄</span>
+                <span style={{ fontSize: 12 }}>🎄</span>
+                <span className="hero-badge-text">Christmas 2026</span>
               </div>
 
               <h1 className="hero-title">
-                Send digital{" "}
-                <em className="shimmer-xmas" style={{ fontStyle: "italic", fontWeight: 500 }}>
-                  flowers &amp; Christmas trees
-                </em>{" "}
-                that feel like you
+                Gift a little
+                <br />
+                <em style={{ fontStyle: "italic", fontWeight: 500, color: "#a84255" }}>
+                  Christmas magic.
+                </em>
               </h1>
 
               <p className="hero-desc">
-                Handcraft bespoke digital flower bouquets paired with heartfelt notes—or decorate a
-                snowy Christmas tree with twinkling fairy lights, a big cute snowman, and holiday
-                piano music in 60 seconds.
+                Decorate a snowy tree or send a bouquet with music.
               </p>
 
               <div className="hero-ctas">
-                <Link href="/create-tree" className="btn-pine hero-cta-primary" style={{ padding: "14px 28px", fontSize: 14 }}>
-                  <span>🎄</span> Decorate a Christmas Tree
-                  <span className="ms" style={{ fontSize: 18 }}>arrow_forward</span>
+                <Link href="/create-tree" className="hero-cta-primary">
+                  Decor Tree
+                  <span aria-hidden="true" style={{ fontSize: 15, lineHeight: 1 }}>→</span>
                 </Link>
-                <Link href="/create" className="btn-festive hero-cta-secondary" style={{ padding: "14px 24px", fontSize: 14 }}>
-                  <span>💐</span> Make a Bouquet
+                <Link href="/create" className="hero-cta-secondary">
+                  Send a Bouquet
                 </Link>
-                <button
-                  type="button"
-                  className="btn-glass-s hero-cta-secondary"
-                  style={{ padding: "13px 20px", fontSize: 13.5 }}
-                  onClick={() => setModalOpen(true)}
-                >
-                  <span className="ms" style={{ fontSize: 18 }}>redeem</span> All Gifts
-                </button>
               </div>
 
-              <p style={{ fontFamily: "Montserrat,sans-serif", fontSize: 12, color: "#7b6867", margin: 0 }}>
-                <span className="ms" style={{ fontSize: 14, color: "#2e5a44", marginRight: 4 }}>verified</span>
-                No login required · Ready in 60 seconds · Saved links never lost
+              <p className="hero-meta">
+                Free to design · No signup
               </p>
             </div>
 
-            {/* Right: Live Aesthetic Decorated Snow Tree + Big Snowman Stage */}
-            <div style={{ maxWidth: 380, width: "100%", margin: "0 auto" }}>
-              <ChristmasTreeStage
-                treeId={heroTree.id}
-                themeId="snowy-night"
-                snowMode="fluffy"
-                lightMode={heroLights}
-                topperId="glow-star"
-                decorations={HERO_DECORATIONS}
-                extras={["presents", "cocoa", "snowman"]}
-                shakeBurst={heroBurst}
-                toName="Someone Special"
-                fromName="You"
-              />
+            {/* Frameless Christmas Tree PNG + Snowman + Gifts directly on the snowy page */}
+            <div style={{ width: "100%", margin: "0 auto" }}>
+              <div className="hero-tree-scene">
+                <div className="hero-tree-shadow" aria-hidden="true" />
+                <img
+                  src={heroTree.src}
+                  alt={heroTree.name}
+                  draggable={false}
+                  className="hero-tree-img"
+                />
+                {UNDER_TREE_OPENABLE_GIFTS[0]?.src && (
+                  <img
+                    src={UNDER_TREE_OPENABLE_GIFTS[0].src}
+                    alt=""
+                    aria-hidden="true"
+                    draggable={false}
+                    className="hero-gift-img"
+                    style={{ left: "16%" }}
+                  />
+                )}
+                {UNDER_TREE_OPENABLE_GIFTS[1]?.src && (
+                  <img
+                    src={UNDER_TREE_OPENABLE_GIFTS[1].src}
+                    alt=""
+                    aria-hidden="true"
+                    draggable={false}
+                    className="hero-gift-img"
+                    style={{ left: "26%", width: 38, height: 38, bottom: 12 }}
+                  />
+                )}
+                {SNOWMAN_OPTIONS[0]?.src && (
+                  <img
+                    src={SNOWMAN_OPTIONS[0].src}
+                    alt="Snowman"
+                    draggable={false}
+                    className="hero-snowman-img"
+                  />
+                )}
+              </div>
 
-              {/* Interactive Mini Controls under Hero Scene */}
+              {/* Subtle Interactive Tree Switcher */}
               <div
                 style={{
-                  marginTop: 12,
+                  marginTop: 8,
                   display: "flex",
                   flexWrap: "wrap",
                   alignItems: "center",
                   justifyContent: "center",
-                  gap: 8,
+                  gap: 6,
                 }}
               >
                 <button
                   type="button"
-                  className="btn-glass-s"
-                  style={{ padding: "7px 14px", fontSize: 12 }}
+                  className="hero-mini-btn"
                   onClick={() => setHeroTreeIdx((i) => (i + 1) % TREE_OPTIONS.length)}
                 >
                   🎄 Switch Tree ({heroTreeIdx + 1}/4)
                 </button>
-                <button
-                  type="button"
-                  className="btn-glass-s"
-                  style={{ padding: "7px 14px", fontSize: 12 }}
-                  onClick={() =>
-                    setHeroLights((l) => (l === "warm-gold" ? "pastel-rainbow" : "warm-gold"))
-                  }
-                >
-                  💡 Lights
-                </button>
-                <button
-                  type="button"
-                  className="btn-glass-s"
-                  style={{ padding: "7px 14px", fontSize: 12 }}
-                  onClick={() => setHeroBurst((b) => b + 1)}
-                >
-                  ❄️ More Snow
-                </button>
+                <Link href="/create-tree" className="hero-mini-btn" style={{ textDecoration: "none" }}>
+                  ✨ Customize
+                </Link>
               </div>
             </div>
           </div>

@@ -56,7 +56,6 @@ export default function Home() {
   return (
     <div style={{ minHeight: "100vh", background: "#fff8f7", overflowX: "hidden", position: "relative" }}>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap');
         .ms{font-family:'Material Symbols Outlined';font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 24;display:inline-block;vertical-align:middle;line-height:1}
         .ms-fill{font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24}
         @keyframes floatPetal{0%{transform:translateY(-20px) rotate(0deg);opacity:0}15%{opacity:.65}85%{opacity:.4}100%{transform:translateY(105vh) rotate(380deg) translateX(80px);opacity:0}}

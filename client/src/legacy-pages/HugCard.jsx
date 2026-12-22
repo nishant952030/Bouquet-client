@@ -15,7 +15,6 @@ import MusicPlayer from "../components/MusicPlayer";
    ═══════════════════════════════════════════════════════════════════ */
 
 const CSS = `
-  @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Patrick+Hand&family=Manrope:wght@400;500;600;700&display=swap');
 
   .hug-page {
     min-height: 100vh;

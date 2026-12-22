@@ -1,7 +1,8 @@
 "use client";
 
-import React, { Suspense, useEffect, useState, useRef } from "react";
+import React, { Suspense, useEffect, useRef } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
+import "../src/lib/i18n";
 import { initGoogleAnalytics, trackPageView } from "../src/lib/analytics";
 import { trackPageViewFirestore } from "../src/lib/tracker";
 import FloatingCart from "../src/components/FloatingCart";
@@ -27,54 +28,18 @@ function AppTrafficTracker() {
 }
 
 export default function ClientProviders({ children }) {
-  const [i18nReady, setI18nReady] = useState(false);
-
   useEffect(() => {
-    // Dynamic import forces i18n to only load on the client side (prevents build SSR hangs)
-    import("../src/lib/i18n").then(() => {
-      setI18nReady(true);
-    });
-    initGoogleAnalytics();
+    const startAnalytics = () => initGoogleAnalytics();
+    if (typeof window !== "undefined" && "requestIdleCallback" in window) {
+      const id = window.requestIdleCallback(startAnalytics, { timeout: 2000 });
+      return () => window.cancelIdleCallback(id);
+    }
+    const timer = setTimeout(startAnalytics, 1200);
+    return () => clearTimeout(timer);
   }, []);
 
-  if (!i18nReady) {
-    return (
-      <div
-        suppressHydrationWarning
-        style={{
-          minHeight: "100vh",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          fontFamily: "'Manrope', sans-serif",
-          color: "#7b5455",
-          fontSize: "0.9rem",
-        }}
-      >
-        Loading…
-      </div>
-    );
-  }
-
   return (
-    <Suspense
-      fallback={
-        <div
-          suppressHydrationWarning
-          style={{
-            minHeight: "100vh",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            fontFamily: "'Manrope', sans-serif",
-            color: "#7b5455",
-            fontSize: "0.9rem",
-          }}
-        >
-          Loading…
-        </div>
-      }
-    >
+    <Suspense fallback={null}>
       <Suspense fallback={null}>
         <AppTrafficTracker />
       </Suspense>

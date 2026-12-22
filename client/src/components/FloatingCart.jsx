@@ -3,10 +3,15 @@ import { ShoppingCart } from "lucide-react";
 import { loadGiftCart } from "../lib/giftCart";
 
 export default function FloatingCart() {
-  const [count, setCount] = useState(() => loadGiftCart().length);
+  const [count, setCount] = useState(0);
+  const [pathname, setPathname] = useState("");
 
   useEffect(() => {
-    const update = () => setCount(loadGiftCart().length);
+    const update = () => {
+      setCount(loadGiftCart().length);
+      setPathname(window.location.pathname);
+    };
+    update();
     window.addEventListener("gift-cart-updated", update);
     window.addEventListener("storage", update);
     return () => {
@@ -14,8 +19,6 @@ export default function FloatingCart() {
       window.removeEventListener("storage", update);
     };
   }, []);
-
-  const pathname = typeof window !== "undefined" ? window.location.pathname : "";
 
   // Hide the floating cart on pages that already have a navbar cart (or when empty).
   const navbarCartRoutes = new Set([

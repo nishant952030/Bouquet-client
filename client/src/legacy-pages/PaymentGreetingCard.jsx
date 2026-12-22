@@ -28,7 +28,6 @@ const TIP_INR = { label: "Standard", amount: 49, display: "₹49" };
 const TIP_USD = { label: "Standard", amount: 1.99, display: "$1.99" };
 
 const CSS = `
-  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Manrope:wght@400;500;600;700&family=Great+Vibes&display=swap');
   *,*::before,*::after{box-sizing:border-box}
   .pmc-root{font-family:'Manrope',sans-serif;min-height:100vh;background:linear-gradient(160deg,#fdf2f8,#fce7f3,#fbcfe8);color:#3E2723}
   .pmc-header{position:sticky;top:0;z-index:40;backdrop-filter:blur(18px);background:rgba(253,242,248,0.85);border-bottom:1px solid rgba(244,114,182,0.1)}

@@ -43,6 +43,13 @@ function PageTracker() {
   return null;
 }
 
+function LegacyHomeRedirect() {
+  useEffect(() => {
+    window.location.replace("/");
+  }, []);
+  return null;
+}
+
 export default function App() {
   useDirection();
 
@@ -56,7 +63,7 @@ export default function App() {
       <PageTracker />
 
       <Routes>
-        <Route path="/" element={<Home />} />
+        <Route path="/" element={<LegacyHomeRedirect />} />
         <Route path="/ph" element={<Navigate to="/" replace />} />
         <Route path="/philippines" element={<Navigate to="/" replace />} />
         <Route path="/shagun" element={<CreateShagun />} />

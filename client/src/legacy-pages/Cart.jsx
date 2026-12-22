@@ -5,7 +5,6 @@ import {
   ArrowRight,
   Copy,
   Gift,
-  Home,
   Link2,
   Pencil,
   Plus,
@@ -13,7 +12,7 @@ import {
   ShoppingCart,
   Trash2,
 } from "lucide-react";
-import LanguageSwitcher from "../components/LanguageSwitcher";
+import Navbar from "../components/Navbar";
 import { trackEvent } from "../lib/analytics";
 import { createGiftBundle, loadSavedGiftLinks } from "../lib/giftBundle";
 import { saveCheckoutDraft } from "../lib/checkoutStorage";
@@ -36,7 +35,6 @@ import { applySeo } from "../lib/seo";
 const API_BASE_URL = String((typeof process !== "undefined" && process.env && process.env.VITE_API_BASE_URL) || "").replace(/\/+$/, "");
 
 const CSS = `
-  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Montserrat:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
   *,*::before,*::after{box-sizing:border-box}
 
   .cart-root{min-height:100vh;background:linear-gradient(160deg,#fdf6f0 0%,#f8edf0 55%,#fdf0f5 100%);color:#3E2723;font-family:'Manrope',sans-serif}
@@ -46,21 +44,26 @@ const CSS = `
   .cart-logo{height:32px;width:auto}
   .cart-header-actions{display:flex;align-items:center;gap:.6rem}
 
-  .cart-shell{max-width:980px;margin:0 auto;padding:1.25rem 1rem 7rem}
-  .cart-top{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;margin:1.2rem 0 1rem}
-  .cart-kicker{display:inline-flex;align-items:center;gap:.4rem;color:#a65d5d;font-family:'Montserrat',sans-serif;font-size:.7rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;margin-bottom:.35rem}
-  .cart-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4.5vw,2.7rem);line-height:1.15;font-weight:500;margin:0;color:#3d3028}
-  .cart-copy{font-size:.9rem;color:#705f58;margin:.45rem 0 0;max-width:560px;line-height:1.6}
+  .cart-shell{max-width:980px;margin:0 auto;padding:1.35rem 1rem 8rem}
+  .cart-top{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;margin:.35rem 0 1.25rem}
+  .cart-kicker{display:inline-flex;align-items:center;gap:.4rem;color:#a65d5d;font-family:'Montserrat',sans-serif;font-size:.7rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;margin-bottom:.35rem}
+  .cart-title{font-family:'Cormorant Garamond',serif;font-size:clamp(1.85rem,5.5vw,2.7rem);line-height:1.12;font-weight:600;margin:0;color:#3d3028}
+  .cart-copy{font-size:.88rem;color:#705f58;margin:.4rem 0 0;max-width:560px;line-height:1.55}
 
-  .cart-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:1.25rem;align-items:start}
-  .cart-panel,.cart-item,.cart-empty{background:rgba(255,255,255,0.82);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,0.85);border-radius:1.5rem;box-shadow:0 8px 32px rgba(200,130,140,0.10)}
-  .cart-list{display:flex;flex-direction:column;gap:.75rem}
-  .cart-item{padding:1.25rem;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:1rem;align-items:center}
-  .cart-icon{width:48px;height:48px;border-radius:1rem;background:linear-gradient(135deg,#fff5f4,#ffd9d8);color:#a65d5d;display:grid;place-items:center;flex:none;font-size:1.4rem}
-  .cart-item h2{font-family:'Montserrat',sans-serif;font-size:.95rem;font-weight:700;margin:0;color:#3d3028;line-height:1.3}
+  .cart-grid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:1.25rem;align-items:start}
+  .cart-panel,.cart-item,.cart-empty{background:rgba(255,255,255,0.88);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,0.92);border-radius:1.35rem;box-shadow:0 8px 28px rgba(180,110,120,0.09)}
+  .cart-list{display:flex;flex-direction:column;gap:.85rem}
+  .cart-item{padding:1.1rem 1.15rem;display:flex;flex-direction:column;gap:.85rem}
+  .cart-item-head{display:flex;align-items:flex-start;gap:.85rem;width:100%}
+  .cart-item-info{flex:1;min-width:0}
+  .cart-item-actions{display:flex;align-items:center;gap:.4rem;flex-shrink:0}
+  .cart-item-foot{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding-top:.65rem;border-top:1px solid rgba(200,130,140,0.12)}
+  .cart-item-tag{font-size:.73rem;font-weight:600;color:#8c746e;background:#fff5f4;border:1px solid rgba(200,130,140,0.18);padding:.22rem .65rem;border-radius:9999px}
+  .cart-icon{width:44px;height:44px;border-radius:.95rem;background:linear-gradient(135deg,#fff5f4,#ffd9d8);color:#a65d5d;display:grid;place-items:center;flex:none;font-size:1.25rem}
+  .cart-item h2{font-family:'Montserrat',sans-serif;font-size:.94rem;font-weight:700;margin:0;color:#3d3028;line-height:1.3;word-break:break-word}
   .cart-item p{font-size:.8rem;margin:.25rem 0 0;color:#705f58;line-height:1.45}
-  .cart-price{font-family:'Montserrat',sans-serif;font-size:.92rem;font-weight:800;color:#a65d5d;white-space:nowrap;text-align:right}
-  .cart-remove{width:36px;height:36px;border:1px solid rgba(166,93,93,0.2);border-radius:50%;background:rgba(255,255,255,0.8);color:#a65d5d;display:grid;place-items:center;cursor:pointer;transition:all .18s}
+  .cart-price{font-family:'Montserrat',sans-serif;font-size:1.05rem;font-weight:800;color:#7c3f4f;white-space:nowrap}
+  .cart-remove{width:34px;height:34px;border:1px solid rgba(166,93,93,0.2);border-radius:50%;background:rgba(255,255,255,0.92);color:#a65d5d;display:grid;place-items:center;cursor:pointer;transition:all .18s;flex:none}
   .cart-remove:hover{background:#ffd9d8;transform:scale(1.05)}
 
   .cart-summary{padding:1.5rem;position:sticky;top:78px;display:block}
@@ -96,38 +99,39 @@ const CSS = `
   @keyframes cartSpin{to{transform:rotate(360deg)}}
 
   /* --- Add another gift panel --- */
-  .cart-add-panel{background:rgba(255,255,255,0.78);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,0.85);border-radius:1.5rem;box-shadow:0 8px 32px rgba(200,130,140,0.10);padding:1.25rem;margin-top:1rem}
-  .cart-add-panel-heading{display:flex;align-items:center;gap:.5rem;font-family:'Montserrat',sans-serif;font-size:.72rem;font-weight:800;color:#a65d5d;letter-spacing:.14em;text-transform:uppercase;margin-bottom:.85rem}
-  .cart-add-products{display:grid;grid-template-columns:repeat(2,1fr);gap:.65rem}
-  .cart-add-product{display:flex;flex-direction:column;align-items:flex-start;gap:.2rem;background:rgba(255,255,255,0.75);border:1.5px solid rgba(200,130,140,0.15);border-radius:1rem;padding:.75rem .85rem;text-decoration:none;color:#3d3028;transition:all .18s}
-  .cart-add-product:hover{border-color:#a65d5d;background:#fff5f4;transform:translateY(-2px)}
-  .cart-add-product-icon{width:36px;height:36px;border-radius:.75rem;background:#fff5f4;color:#a65d5d;display:grid;place-items:center;margin-bottom:.3rem;flex:none}
-  .cart-add-product-label{font-family:'Montserrat',sans-serif;font-size:.82rem;font-weight:700;color:#3d3028;line-height:1.2}
-  .cart-add-product-desc{font-size:.72rem;color:#705f58;line-height:1.35}
-  .cart-add-product-plus{width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#a65d5d,#7c3f4f);color:#fff;display:grid;place-items:center;margin-left:auto;margin-top:.25rem;align-self:flex-end;flex:none}
+  .cart-add-panel{background:rgba(255,255,255,0.84);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,0.92);border-radius:1.35rem;box-shadow:0 8px 28px rgba(180,110,120,0.08);padding:1.1rem}
+  .cart-add-panel-heading{display:flex;align-items:center;gap:.45rem;font-family:'Montserrat',sans-serif;font-size:.7rem;font-weight:800;color:#a65d5d;letter-spacing:.14em;text-transform:uppercase;margin-bottom:.75rem}
+  .cart-add-products{display:flex;flex-direction:column;gap:.55rem}
+  .cart-add-product{display:flex;flex-direction:row;align-items:center;gap:.75rem;background:rgba(255,255,255,0.88);border:1.5px solid rgba(200,130,140,0.16);border-radius:1rem;padding:.7rem .85rem;text-decoration:none;color:#3d3028;transition:all .18s}
+  .cart-add-product:hover{border-color:#a65d5d;background:#fff5f4;transform:translateY(-1px)}
+  .cart-add-product-icon{width:38px;height:38px;border-radius:.8rem;background:#fff5f4;color:#a65d5d;display:grid;place-items:center;flex:none}
+  .cart-add-product-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:.12rem}
+  .cart-add-product-label{font-family:'Montserrat',sans-serif;font-size:.84rem;font-weight:700;color:#3d3028;line-height:1.2}
+  .cart-add-product-desc{font-size:.74rem;color:#705f58;line-height:1.35}
+  .cart-add-product-plus{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#a65d5d,#7c3f4f);color:#fff;display:grid;place-items:center;flex:none;box-shadow:0 3px 10px rgba(124,63,79,0.22)}
 
   /* Tier selector */
-  .tier-selector { display: flex; gap: 4px; background: rgba(200,130,140,0.1); padding: 4px; border-radius: 9999px; margin-top: 12px; }
-  .tier-btn { flex: 1; border: none; background: transparent; padding: 6px 4px; font-size: 0.72rem; font-weight: 600; color: #705f58; border-radius: 9999px; cursor: pointer; transition: all 0.2s; display: flex; flex-direction: column; align-items: center; gap: 1px; font-family:'Montserrat',sans-serif }
-  .tier-btn:hover { background: rgba(255,255,255,0.6); }
-  .tier-btn.active { background: #fff; color: #7c3f4f; font-weight: 700; box-shadow: 0 2px 8px rgba(124,63,79,0.15); }
-  .tier-label { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.05em; }
-  .tier-price { font-size: 0.78rem; font-weight: 800; }
+  .tier-selector { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; background: rgba(200,130,140,0.11); padding: 4px; border-radius: 9999px; width: 100%; }
+  .tier-btn { border: none; background: transparent; padding: 7px 6px; font-size: 0.72rem; font-weight: 600; color: #705f58; border-radius: 9999px; cursor: pointer; transition: all 0.2s; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; font-family:'Montserrat',sans-serif; min-width: 0; }
+  .tier-btn:hover { background: rgba(255,255,255,0.65); }
+  .tier-btn.active { background: #fff; color: #7c3f4f; font-weight: 700; box-shadow: 0 2px 8px rgba(124,63,79,0.16); }
+  .tier-label { font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.04em; white-space: nowrap; }
+  .tier-price { font-size: 0.8rem; font-weight: 800; white-space: nowrap; }
 
   /* Fixed payment bar */
-  .cart-pay-bar{position:fixed;inset:auto 0 0;z-index:40;background:rgba(253,246,240,0.96);backdrop-filter:blur(22px);border-top:1px solid rgba(200,130,140,0.12);padding:.75rem 1rem 1.1rem;display:none}
-  .cart-pay-bar-inner{max-width:980px;margin:0 auto;display:flex;align-items:center;gap:.85rem}
-  .cart-pay-bar-meta{flex:1;min-width:0}
-  .cart-pay-bar-label{font-family:'Montserrat',sans-serif;font-size:.65rem;font-weight:800;color:#a65d5d;letter-spacing:.12em;text-transform:uppercase}
-  .cart-pay-bar-total{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;color:#3d3028;line-height:1.15}
+  .cart-pay-bar{position:fixed;inset:auto 0 0;z-index:40;background:rgba(253,246,240,0.97);backdrop-filter:blur(22px);border-top:1px solid rgba(200,130,140,0.16);box-shadow:0 -8px 28px rgba(124,63,79,0.08);padding:.75rem 1rem calc(.85rem + env(safe-area-inset-bottom));display:none}
+  .cart-pay-bar-inner{max-width:980px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:.85rem}
+  .cart-pay-bar-meta{flex:0 0 auto}
+  .cart-pay-bar-label{font-family:'Montserrat',sans-serif;font-size:.64rem;font-weight:800;color:#a65d5d;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+  .cart-pay-bar-total{font-family:'Cormorant Garamond',serif;font-size:1.55rem;font-weight:700;color:#3d3028;line-height:1.1;white-space:nowrap}
   .cart-pay-bar-sub{font-size:.72rem;color:#705f58;margin-top:.1rem}
-  .cart-pay-bar-btn{flex:none;min-height:50px;padding:0 1.6rem;border-radius:9999px;background:linear-gradient(135deg,#a65d5d,#7c3f4f);color:#fff;border:0;font-family:'Montserrat',sans-serif;font-size:.88rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;display:inline-flex;align-items:center;gap:.5rem;animation:pw-pulse 2.5s infinite}
+  .cart-pay-bar-btn{flex:1;max-width:250px;min-height:48px;padding:0 1.2rem;border-radius:9999px;background:linear-gradient(135deg,#a65d5d,#7c3f4f);color:#fff;border:0;font-family:'Montserrat',sans-serif;font-size:.82rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:.45rem;white-space:nowrap;animation:pw-pulse 2.5s infinite}
   .cart-pay-bar-btn:disabled{background:#e4e2de;color:#9e8f90;cursor:not-allowed;box-shadow:none;animation:none}
   .cart-pay-bar-status{font-size:.76rem;color:#a65d5d;background:#fff5f4;border-radius:.75rem;padding:.45rem .7rem;margin-top:.5rem;max-width:980px;margin-left:auto;margin-right:auto}
 
   @media(max-width:780px){
-    .cart-top{align-items:flex-start;flex-direction:column}
-    .cart-grid{grid-template-columns:1fr}
+    .cart-top{align-items:flex-start;flex-direction:column;margin:.2rem 0 1rem}
+    .cart-grid{grid-template-columns:1fr;gap:1rem}
     .cart-summary{display:none}
     .cart-pay-bar{display:block}
   }
@@ -135,11 +139,12 @@ const CSS = `
     .cart-pay-bar{display:none}
   }
   @media(max-width:460px){
-    .cart-item{grid-template-columns:auto minmax(0,1fr);align-items:start}
-    .cart-price{grid-column:2;text-align:left}
-    .cart-remove{grid-row:1;grid-column:1;margin-top:52px}
+    .cart-shell{padding:1rem .85rem 7.5rem}
+    .cart-item{padding:1rem}
+    .tier-btn{padding:6px 4px}
+    .tier-label{font-size:.58rem;letter-spacing:.02em}
+    .tier-price{font-size:.76rem}
     .cart-add-grid,.cart-share-actions{grid-template-columns:1fr}
-    .cart-add-products{grid-template-columns:1fr}
   }
 `;
 
@@ -430,17 +435,7 @@ export default function Cart() {
     return (
       <main className="cart-root">
         <style>{CSS}</style>
-        <header className="cart-header">
-          <div className="cart-header-inner">
-            <Link to="/">
-              <img src="/logo-transparent.png" className="cart-logo" alt="Petals and Words" />
-            </Link>
-            <div className="cart-header-actions">
-              <LanguageSwitcher />
-              <Link to="/" className="cart-btn cart-btn-ghost"><Home size={16} /> Home</Link>
-            </div>
-          </div>
-        </header>
+        <Navbar showCart={false} />
         <section className="cart-shell cart-success">
           <span className="cart-kicker"><Link2 size={15} /> Bundle link ready</span>
           <h1 className="cart-title">One link for {displayItems.length} gifts</h1>
@@ -484,32 +479,22 @@ export default function Cart() {
   return (
     <main className="cart-root">
       <style>{CSS}</style>
-      <header className="cart-header">
-        <div className="cart-header-inner">
-          <Link to="/">
-            <img src="/logo-transparent.png" className="cart-logo" alt="Petals and Words" />
-          </Link>
-          <div className="cart-header-actions">
-            <LanguageSwitcher />
-            <Link to="/" className="cart-btn cart-btn-ghost"><Home size={16} /> Home</Link>
-          </div>
-        </div>
-      </header>
+      <Navbar showCart={false} />
 
       <div className="cart-shell">
         <div className="cart-top">
           <div>
-            <span className="cart-kicker"><ShoppingCart size={15} /> {countryCode === "PH" ? "Cart ng mga Regalo" : "Gift cart"}</span>
-            <h1 className="cart-title">{countryCode === "PH" ? "Bumuo ng iyong Gift Bundle" : "Build your gift bundle"}</h1>
-            <p className="cart-copy">{countryCode === "PH" ? "Magdagdag ng iba't ibang regalo, magbayad nang minsanan, at mag-send ng iisang link sa receiver." : "Add multiple gifts, pay once, and send a single link to the receiver."}</p>
+            <span className="cart-kicker"><ShoppingCart size={15} /> Gift cart</span>
+            <h1 className="cart-title">Build your gift bundle</h1>
+            <p className="cart-copy">Add multiple gifts, pay once, and send a single link to the receiver.</p>
           </div>
         </div>
 
         {!items.length ? (
           <section className="cart-empty">
             <div className="cart-empty-icon"><ShoppingCart size={26} /></div>
-            <h1>{countryCode === "PH" ? "Walang laman ang iyong gift cart" : "Your gift cart is empty"}</h1>
-            <p>{countryCode === "PH" ? "Gumawa muna ng bouquet, greeting card, o virtual hug bago mag-checkout." : "Create a bouquet, card, or hug first. Each one can be added here as an individual product."}</p>
+            <h1>Your gift cart is empty</h1>
+            <p>Create a bouquet, card, or hug first. Each one can be added here as an individual product.</p>
             <div className="cart-add-grid" style={{ maxWidth: 520, margin: "0 auto" }}>
               {Object.entries({
                 christmas_tree: "/create-tree",
@@ -583,53 +568,58 @@ export default function Cart() {
                 const price = getGiftItemPriceMinor(item, currency);
                 return (
                   <article className="cart-item" key={item.cartItemId}>
-                    <div className="cart-icon"><Gift size={20} /></div>
-                    <div style={{ display: "flex", flexDirection: "column", minWidth: 0 }}>
-                      <h2>{countryCode === "PH" ? "Regalo" : "Gift"} {index + 1}: {getGiftItemTitle(item)}</h2>
-                      <p>{getGiftItemSubtitle(item)}</p>
-                      <p>{meta?.label}</p>
-                      
-                      <div className="tier-selector">
-                        {meta?.priceTiers?.map((tier) => {
-                          const tierPriceMinor = tier.priceMinor[currency === "INR" ? "INR" : "USD"];
-                          const isActive = (item.tierId || "tier2") === tier.id;
-                          const tierDisplayLabel = tier.id === "tier3" ? "Please Please" : tier.id === "tier2" ? "Please" : "Basic";
-                          return (
-                            <button 
-                              key={tier.id} 
-                              className={`tier-btn ${isActive ? "active" : ""}`}
-                              onClick={() => {
-                                setItems(updateGiftCartItemTier(item.cartItemId, tier.id));
-                              }}
-                              type="button"
-                            >
-                              <span className="tier-label">{tierDisplayLabel}</span>
-                              <span className="tier-price">{formatCartMoney(tierPriceMinor, currency)}</span>
-                            </button>
-                          );
-                        })}
+                    <div className="cart-item-head">
+                      <div className="cart-icon"><Gift size={20} /></div>
+                      <div className="cart-item-info">
+                        <h2>Gift {index + 1}: {getGiftItemTitle(item)}</h2>
+                        <p>{getGiftItemSubtitle(item)}</p>
+                      </div>
+                      <div className="cart-item-actions">
+                        <button
+                          aria-label={`Edit ${getGiftItemTitle(item)}`}
+                          className="cart-remove"
+                          onClick={() => editItem(item)}
+                          title="Edit gift"
+                          type="button"
+                        >
+                          <Pencil size={14} />
+                        </button>
+                        <button
+                          aria-label={`Remove ${getGiftItemTitle(item)}`}
+                          className="cart-remove"
+                          onClick={() => removeItem(item.cartItemId)}
+                          title="Remove gift"
+                          type="button"
+                        >
+                          <Trash2 size={15} />
+                        </button>
                       </div>
                     </div>
-                    <div style={{ display: "flex", alignItems: "center", gap: ".55rem", alignSelf: "flex-start" }}>
+
+                    <div className="tier-selector">
+                      {meta?.priceTiers?.map((tier) => {
+                        const tierPriceMinor = tier.priceMinor[currency === "INR" ? "INR" : "USD"];
+                        const isActive = (item.tierId || "tier2") === tier.id;
+                        const tierDisplayLabel = tier.id === "tier3" ? "Please Please" : tier.id === "tier2" ? "Please" : "Basic";
+                        return (
+                          <button
+                            key={tier.id}
+                            className={`tier-btn ${isActive ? "active" : ""}`}
+                            onClick={() => {
+                              setItems(updateGiftCartItemTier(item.cartItemId, tier.id));
+                            }}
+                            type="button"
+                          >
+                            <span className="tier-label">{tierDisplayLabel}</span>
+                            <span className="tier-price">{formatCartMoney(tierPriceMinor, currency)}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+
+                    <div className="cart-item-foot">
+                      <span className="cart-item-tag">{meta?.label}</span>
                       <span className="cart-price">{formatCartMoney(price, currency)}</span>
-                      <button
-                        aria-label={`Edit ${getGiftItemTitle(item)}`}
-                        className="cart-remove"
-                        onClick={() => editItem(item)}
-                        title="Edit gift"
-                        type="button"
-                      >
-                        <Pencil size={15} />
-                      </button>
-                      <button
-                        aria-label={`Remove ${getGiftItemTitle(item)}`}
-                        className="cart-remove"
-                        onClick={() => removeItem(item.cartItemId)}
-                        title="Remove gift"
-                        type="button"
-                      >
-                        <Trash2 size={16} />
-                      </button>
                     </div>
                   </article>
                 );
@@ -639,54 +629,40 @@ export default function Cart() {
             {/* Right column: Checkout on top, Add another gift below */}
             <div style={{ display: "flex", flexDirection: "column", gap: ".85rem", alignItems: "stretch" }}>
               <aside className="cart-panel cart-summary" style={{ position: "sticky", top: "78px" }}>
-                <h2>{countryCode === "PH" ? "Pagbabayad (Checkout)" : "Checkout"}</h2>
-                <div className="cart-row"><span>{countryCode === "PH" ? "Mga Regalo" : "Products"}</span><strong>{totals.itemCount}</strong></div>
-                <div className="cart-row"><span>{countryCode === "PH" ? "Pera" : "Currency"}</span><strong>{currency}</strong></div>
+                <h2>Checkout</h2>
+                <div className="cart-row"><span>Products</span><strong>{totals.itemCount}</strong></div>
+                <div className="cart-row"><span>Currency</span><strong>{currency}</strong></div>
                 <div className="cart-total">
-                  <span>{countryCode === "PH" ? "KABUUAN" : "Total"}</span>
+                  <span>Total</span>
                   <strong>{formatCartMoney(totals.totalMinor, currency)}</strong>
                 </div>
 
-                {/* Please prefix: Standard → 'Please', Premium → 'Please Please' */}
-                {(() => {
-                  const basicMinor = currency === "INR" ? 2900 : 199;
-                  const standardMinor = currency === "INR" ? 5900 : 299;
-                  const pleasePrefix = totals.totalMinor > standardMinor
-                    ? "Please Please "
-                    : totals.totalMinor > basicMinor
-                    ? "Please "
-                    : "";
-                  return (
-                    <button
-                      className="cart-btn cart-btn-primary"
-                      disabled={detectingCountry || paying || generating}
-                      onClick={startCheckout}
-                      type="button"
-                    >
-                      {paying || generating ? (
-                        <>
-                          <span className="cart-spinner" /> {countryCode === "PH" ? "Pinoproseso..." : "Processing"}
-                        </>
-                      ) : totals.totalMinor > 0 ? (
-                        <>
-                          {countryCode === "PH"
-                            ? `Magbayad ng ${formatCartMoney(totals.totalMinor, currency)}`
-                            : `${pleasePrefix}Pay ${formatCartMoney(totals.totalMinor, currency)}`} <ArrowRight size={16} />
-                        </>
-                      ) : (
-                        <>
-                          {countryCode === "PH" ? "Gumawa ng bundle link" : "Create bundle link"} <ArrowRight size={16} />
-                        </>
-                      )}
-                    </button>
-                  );
-                })()}
+                <button
+                  className="cart-btn cart-btn-primary"
+                  disabled={detectingCountry || paying || generating}
+                  onClick={startCheckout}
+                  type="button"
+                >
+                  {paying || generating ? (
+                    <>
+                      <span className="cart-spinner" /> Processing
+                    </>
+                  ) : totals.totalMinor > 0 ? (
+                    <>
+                      Pay {formatCartMoney(totals.totalMinor, currency)} <ArrowRight size={16} />
+                    </>
+                  ) : (
+                    <>
+                      Create bundle link <ArrowRight size={16} />
+                    </>
+                  )}
+                </button>
 
                 {statusMsg && <div className="cart-status">{statusMsg}</div>}
 
                 <div style={{ marginTop: "0.85rem", fontSize: "0.72rem", color: "#a65d5d", lineHeight: 1.5, textAlign: "center" }}>
                   {countryCode === "PH"
-                    ? "🇵🇭 GCash & Cards via Razorpay · Mabilis at Ligtas"
+                    ? "🇵🇭 GCash & Cards via Razorpay · Fast & Secure"
                     : countryCode === "IN"
                     ? "🇮🇳 UPI, Cards & NetBanking via Razorpay · Fast & Secure"
                     : "🔒 Secure checkout via Razorpay · International cards accepted"}
@@ -707,9 +683,11 @@ export default function Cart() {
                   ].map(({ type, path, icon, desc }) => (
                     <Link key={type} to={path} className="cart-add-product">
                       <div className="cart-add-product-icon" style={{ fontSize: "1.15rem" }}>{icon}</div>
-                      <span className="cart-add-product-label">{getGiftProductMeta(type)?.shortLabel}</span>
-                      <span className="cart-add-product-desc">{desc}</span>
-                      <span className="cart-add-product-plus"><Plus size={11} /></span>
+                      <div className="cart-add-product-text">
+                        <span className="cart-add-product-label">{getGiftProductMeta(type)?.shortLabel}</span>
+                        <span className="cart-add-product-desc">{desc}</span>
+                      </div>
+                      <span className="cart-add-product-plus"><Plus size={13} /></span>
                     </Link>
                   ))}
                 </div>
@@ -725,9 +703,7 @@ export default function Cart() {
           <div className="cart-pay-bar-inner">
             <div className="cart-pay-bar-meta">
               <div className="cart-pay-bar-label">
-                {countryCode === "PH"
-                  ? `Kabuuan · ${totals.itemCount} regalo`
-                  : `Total · ${totals.itemCount} gift${totals.itemCount !== 1 ? "s" : ""}`}
+                Total · {totals.itemCount} gift{totals.itemCount !== 1 ? "s" : ""}
               </div>
               <div className="cart-pay-bar-total">{formatCartMoney(totals.totalMinor, currency)}</div>
               {statusMsg && <div className="cart-pay-bar-sub">{statusMsg}</div>}
@@ -739,19 +715,13 @@ export default function Cart() {
               type="button"
             >
               {paying || generating ? (
-                <><span className="cart-spinner" /> {countryCode === "PH" ? "Pinoproseso..." : "Processing"}</>
+                <><span className="cart-spinner" /> Processing</>
               ) : totals.totalMinor > 0 ? (
                 <>
-                  {countryCode === "PH"
-                    ? `Magbayad ng ${formatCartMoney(totals.totalMinor, currency)}`
-                    : `${totals.totalMinor > (currency === "INR" ? 5900 : 299)
-                        ? "Please Please "
-                        : totals.totalMinor > (currency === "INR" ? 2900 : 199)
-                        ? "Please "
-                        : ""}Pay ${formatCartMoney(totals.totalMinor, currency)}`} <ArrowRight size={16} />
+                  Pay {formatCartMoney(totals.totalMinor, currency)} <ArrowRight size={16} />
                 </>
               ) : (
-                <>{countryCode === "PH" ? "Gumawa ng link" : "Create link"} <ArrowRight size={16} /></>
+                <>Create link <ArrowRight size={16} /></>
               )}
             </button>
           </div>

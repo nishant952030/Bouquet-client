@@ -59,7 +59,6 @@ function apiUrl(path) {
 
 /* -- CSS -- */
 const CSS = `
-  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Montserrat:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap');
 
   *, *::before, *::after { box-sizing: border-box; }
 
