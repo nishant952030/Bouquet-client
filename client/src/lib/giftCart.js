@@ -6,9 +6,9 @@ export const GIFT_PRODUCT_META = {
     shortLabel: "Bouquet",
     createPath: "/create",
     priceTiers: [
-      { id: "tier1", label: "Basic", priceMinor: { INR: 2900, USD: 199 } },
-      { id: "tier2", label: "Standard", priceMinor: { INR: 5900, USD: 299 } },
-      { id: "tier3", label: "Premium", priceMinor: { INR: 6900, USD: 399 } }
+      { id: "tier1", label: "Basic", priceMinor: { INR: 2900, USD: 99 } },
+      { id: "tier2", label: "Standard", priceMinor: { INR: 5900, USD: 199 } },
+      { id: "tier3", label: "Premium", priceMinor: { INR: 6900, USD: 299 } }
     ]
   },
   cake: {
@@ -16,9 +16,9 @@ export const GIFT_PRODUCT_META = {
     shortLabel: "Cake",
     createPath: "/create-cake",
     priceTiers: [
-      { id: "tier1", label: "Basic", priceMinor: { INR: 2900, USD: 199 } },
-      { id: "tier2", label: "Standard", priceMinor: { INR: 5900, USD: 299 } },
-      { id: "tier3", label: "Premium", priceMinor: { INR: 6900, USD: 399 } }
+      { id: "tier1", label: "Basic", priceMinor: { INR: 2900, USD: 99 } },
+      { id: "tier2", label: "Standard", priceMinor: { INR: 5900, USD: 199 } },
+      { id: "tier3", label: "Premium", priceMinor: { INR: 6900, USD: 299 } }
     ]
   },
   greeting_card: {
@@ -26,9 +26,9 @@ export const GIFT_PRODUCT_META = {
     shortLabel: "Card",
     createPath: "/create-greeting-card",
     priceTiers: [
-      { id: "tier1", label: "Basic", priceMinor: { INR: 2900, USD: 199 } },
-      { id: "tier2", label: "Standard", priceMinor: { INR: 5900, USD: 299 } },
-      { id: "tier3", label: "Premium", priceMinor: { INR: 6900, USD: 399 } }
+      { id: "tier1", label: "Basic", priceMinor: { INR: 2900, USD: 99 } },
+      { id: "tier2", label: "Standard", priceMinor: { INR: 5900, USD: 199 } },
+      { id: "tier3", label: "Premium", priceMinor: { INR: 6900, USD: 299 } }
     ]
   },
   hug_card: {
@@ -36,9 +36,9 @@ export const GIFT_PRODUCT_META = {
     shortLabel: "Hug",
     createPath: "/create-hug-card",
     priceTiers: [
-      { id: "tier1", label: "Basic", priceMinor: { INR: 2900, USD: 199 } },
-      { id: "tier2", label: "Standard", priceMinor: { INR: 5900, USD: 299 } },
-      { id: "tier3", label: "Premium", priceMinor: { INR: 6900, USD: 399 } }
+      { id: "tier1", label: "Basic", priceMinor: { INR: 2900, USD: 99 } },
+      { id: "tier2", label: "Standard", priceMinor: { INR: 5900, USD: 199 } },
+      { id: "tier3", label: "Premium", priceMinor: { INR: 6900, USD: 299 } }
     ]
   },
   plushie: {
@@ -46,9 +46,9 @@ export const GIFT_PRODUCT_META = {
     shortLabel: "Plushie",
     createPath: "/create-plushie",
     priceTiers: [
-      { id: "tier1", label: "Basic", priceMinor: { INR: 2900, USD: 199 } },
-      { id: "tier2", label: "Standard", priceMinor: { INR: 5900, USD: 299 } },
-      { id: "tier3", label: "Premium", priceMinor: { INR: 6900, USD: 399 } }
+      { id: "tier1", label: "Basic", priceMinor: { INR: 2900, USD: 99 } },
+      { id: "tier2", label: "Standard", priceMinor: { INR: 5900, USD: 199 } },
+      { id: "tier3", label: "Premium", priceMinor: { INR: 6900, USD: 299 } }
     ]
   },
   christmas_tree: {
@@ -56,9 +56,9 @@ export const GIFT_PRODUCT_META = {
     shortLabel: "Tree",
     createPath: "/create-tree",
     priceTiers: [
-      { id: "tier1", label: "Basic", priceMinor: { INR: 4900, USD: 299 } },
-      { id: "tier2", label: "Standard", priceMinor: { INR: 6900, USD: 399 } },
-      { id: "tier3", label: "Premium", priceMinor: { INR: 8900, USD: 499 } }
+      { id: "tier1", label: "Basic", priceMinor: { INR: 4900, USD: 99 } },
+      { id: "tier2", label: "Standard", priceMinor: { INR: 6900, USD: 199 } },
+      { id: "tier3", label: "Premium", priceMinor: { INR: 8900, USD: 299 } }
     ]
   },
 };
